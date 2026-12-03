@@ -1,0 +1,552 @@
+/* ==========================================================================
+   Sitarahub Exports
+   Misty greyscale harbour: pale fog greys, charcoal ink, pill controls.
+   The framed hero scene carries the mood; everything else stays quiet.
+   ========================================================================== */
+
+:root {
+  --bg: #f4f4f6;
+  --surface: #ffffff;
+  --raised: #e4e5ea;
+  --text: #101113;
+  --text-2: #3a3e45;
+  --text-3: #686b73;
+  --line: rgba(16, 17, 19, .08);
+  --line-2: rgba(16, 17, 19, .16);
+
+  --navy: #101113;
+  --navy-deep: #2a2c31;
+  --night: #101113;
+  --gold: #b78b42;
+  --gold-ink: #85612a;
+  --gold-lt: #d9b878;
+  --cream: #f4f4f6;
+  --on-dark: #f4f4f6;
+  --on-dark-2: #bfc0c7;
+
+  --danger: #b42318;
+  --danger-bg: #fbeeec;
+  --ok: #1f7a4d;
+  --focus: #101113;
+
+  --font-display: var(--font-geist), "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: var(--font-geist), "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, Consolas, monospace;
+
+  --r-sm: 8px;
+  --r: 12px;
+  --r-card: 18px;
+  --r-panel: 24px;
+  --r-frame: 28px;
+
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --fast: 160ms;
+  --enter: 480ms;
+
+  --container: 1200px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --frame-pad: 12px;
+  --header-h: 72px;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
+body { margin: 0; font-family: var(--font-body); font-size: 16px; line-height: 1.6; color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+img, svg { display: block; max-width: 100%; }
+a { color: var(--navy); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+h1, h2, h3 { margin: 0; color: var(--text); }
+h1, h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.035em; line-height: 1.06; text-wrap: balance; }
+h2 { font-size: clamp(32px, 2.2vw + 20px, 48px); }
+h3 { font-size: 17px; font-weight: 500; line-height: 1.35; }
+p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+::selection { background: #d9dadf; color: var(--text); }
+
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip-link { position: absolute; left: 16px; top: -100px; z-index: 100; background: var(--navy); color: #fff; padding: 12px 16px; border-radius: var(--r); font-weight: 600; }
+.skip-link:focus { top: 16px; color: #fff; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid transparent;
+  font-size: 15px; font-weight: 500; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease), color var(--fast) var(--ease), transform var(--fast) var(--ease);
+}
+.btn svg { width: 16px; height: 16px; flex: none; transition: transform var(--fast) var(--ease); }
+.btn:hover svg { transform: translateX(2px); }
+.btn:active { transform: scale(.98); }
+.btn-sm { min-height: 40px; padding: 0 16px; font-size: 14px; }
+.btn-primary { background: var(--text); color: #fff; }
+.btn-primary:hover { background: var(--navy-deep); color: #fff; }
+.btn-outline { border-color: var(--line-2); color: var(--text); background: transparent; }
+.btn-outline:hover { border-color: var(--text); color: var(--text); }
+.btn-glass { border-color: rgba(16, 17, 19, .14); color: var(--text); background: rgba(255, 255, 255, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.btn-glass:hover { background: rgba(255, 255, 255, .85); color: var(--text); }
+.btn[disabled] { opacity: .6; cursor: not-allowed; transform: none; }
+.btn-block { width: 100%; }
+
+.pill-label { display: inline-flex; align-items: center; width: fit-content; height: 32px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--text-2); }
+
+.link-arrow { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 500; text-decoration: none; color: var(--navy); }
+.link-arrow svg { width: 16px; height: 16px; transition: transform var(--fast) var(--ease); }
+.link-arrow:hover svg { transform: translateX(2px); }
+
+/* ---------- Header ---------- */
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(244, 244, 246, .92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); transition: background-color var(--enter) var(--ease), border-color var(--enter) var(--ease); }
+.header-inner { height: var(--header-h); display: flex; align-items: center; gap: 24px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-right: auto; text-decoration: none; color: var(--text); }
+.brand-mark { width: 32px; height: 32px; flex: none; }
+.brand-name { font-size: 19px; font-weight: 500; letter-spacing: -0.02em; white-space: nowrap; }
+.brand-name span { font-weight: 400; color: var(--text-2); }
+.nav-list { display: flex; gap: 4px; }
+.nav-list a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 999px; text-decoration: none; color: var(--text-2); font-size: 15px; font-weight: 500; transition: color var(--fast) var(--ease), background-color var(--fast) var(--ease); }
+.nav-list a:hover { color: var(--text); background: rgba(16, 17, 19, .05); }
+.site-nav, .header-cta { display: none; }
+.menu-toggle { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line-2); border-radius: 999px; background: transparent; cursor: pointer; color: var(--text); transition: border-color var(--fast) var(--ease), color var(--fast) var(--ease); }
+.menu-toggle svg { width: 20px; height: 20px; }
+@media (min-width: 960px) {
+  .site-nav { display: block; }
+  .header-cta { display: inline-flex; }
+  .menu-toggle { display: none; }
+}
+/* Sits inside the hero frame until the page scrolls */
+.site-header.over-hero .header-inner { padding-inline: calc(var(--gutter) + var(--frame-pad)); }
+.site-header.over-hero:not(.is-scrolled):not(.menu-open) { background: transparent; border-bottom-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.site-header.over-hero:not(.is-scrolled):not(.menu-open) .header-inner { transform: translateY(var(--frame-pad)); }
+.site-header .header-inner { transition: transform var(--enter) var(--ease); }
+
+.mobile-nav { position: fixed; inset: var(--header-h) 0 auto 0; background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 16px 32px rgba(16, 17, 19, .12); padding: 8px var(--gutter) 24px; display: none; z-index: 49; }
+.mobile-nav.is-open { display: block; animation: rise var(--enter) var(--ease); }
+.mobile-nav ul { display: grid; margin-bottom: 16px; }
+.mobile-nav a:not(.btn) { display: flex; align-items: center; min-height: 52px; font-size: 18px; font-weight: 500; color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Hero: framed misty harbour ---------- */
+.hero { margin-top: calc(-1 * var(--header-h)); padding: var(--frame-pad) var(--frame-pad) 0; }
+.hero-frame { position: relative; display: flex; flex-direction: column; max-width: 1600px; margin-inline: auto; min-height: min(calc(100svh - 2 * var(--frame-pad)), 880px); padding-top: calc(var(--header-h) + clamp(32px, 6vh, 72px)); border: 2px solid var(--text); border-radius: var(--r-frame); background: #eceef1; overflow: hidden; isolation: isolate; }
+.hero-art { position: absolute; inset: 0; z-index: -1; }
+.hero-photo { width: 100%; height: 100%; object-fit: cover; object-position: 60% 55%; }
+.hero-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(244, 244, 246, .72) 0%, rgba(244, 244, 246, .35) 38%, rgba(244, 244, 246, 0) 60%); }
+.hero-inner { position: relative; flex: 1; display: flex; flex-direction: column; padding-inline: calc(var(--gutter) + var(--frame-pad)); }
+.hero-copy { max-width: 640px; }
+.hero-kicker { display: flex; align-items: center; gap: 20px; }
+.hero-kicker span { padding-left: 20px; border-left: 1px solid rgba(16, 17, 19, .3); font-size: 14px; line-height: 1.5; color: var(--text-2); }
+.scene-toggle { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 0; background: #dcdde2; color: var(--text); cursor: pointer; transition: background-color var(--fast) var(--ease); }
+.scene-toggle:hover { background: #cfd0d6; }
+.scene-toggle svg { width: 14px; height: 14px; fill: currentColor; margin-left: 2px; }
+.scene-toggle { background: rgba(220, 221, 226, .85); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.hero-title { margin-top: clamp(28px, 4vh, 40px); font-size: clamp(44px, 4.4vw + 12px, 84px); font-weight: 400; letter-spacing: -0.045em; line-height: 1; max-width: 11ch; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.hero-foot { margin-top: auto; padding-block: 48px 28px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.hero-lede { max-width: 30ch; font-size: 16px; line-height: 1.5; color: var(--text-2); }
+.stat-card { display: flex; align-items: center; gap: 20px; padding: 16px 20px; border-radius: var(--r-card); background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 1px 2px rgba(16, 17, 19, .06), 0 16px 40px -16px rgba(16, 17, 19, .22); }
+.stat-num { display: block; font-size: 48px; font-weight: 400; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat-label { display: block; margin-top: 8px; max-width: 18ch; font-size: 14px; line-height: 1.4; color: var(--text-2); }
+.hero-copy > *, .hero-foot { animation: rise var(--enter) var(--ease) both; }
+.hero-title { animation-delay: 50ms; }
+.hero-actions { animation-delay: 100ms; }
+.hero-foot { animation-delay: 160ms; }
+
+/* ---------- Scroll colour fill ----------
+   Photos and video start in greyscale. A greyscale veil sits over each one and its
+   top edge follows the scroll line, so colour floods in exactly as far as the visitor
+   has scrolled. The veil's top 96px fades, giving a soft wet-ink edge. */
+[data-fill] { --cut: 0px; }
+.fill-veil { position: absolute; left: 0; right: 0; bottom: 0; top: calc(var(--cut) - 96px); z-index: 1; pointer-events: none;
+  -webkit-backdrop-filter: grayscale(1) contrast(1.04); backdrop-filter: grayscale(1) contrast(1.04);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 96px); mask-image: linear-gradient(180deg, transparent 0, #000 96px); }
+[data-fill].is-filled .fill-veil { display: none; }
+.hero-art .fill-veil { z-index: 0; }
+.hero-art::after { z-index: 1; }
+.video-band figcaption { z-index: 2; }
+html.no-js .fill-veil { display: none; }
+@media (prefers-reduced-motion: reduce) { .fill-veil { display: none; } }
+
+/* ---------- Commitment ---------- */
+.commit-grid { display: grid; gap: 24px; align-items: center; }
+.commit-card { position: relative; border-radius: var(--r-panel); overflow: hidden; aspect-ratio: 4 / 3; box-shadow: 0 0 0 1px var(--line); }
+.commit-card img { width: 100%; height: 100%; object-fit: cover; }
+.commit-copy { display: grid; justify-items: center; gap: 20px; text-align: center; padding-inline: 8px; }
+.commit-copy h2 { font-size: clamp(30px, 1.8vw + 20px, 44px); }
+.commit-copy p { max-width: 44ch; color: var(--text-2); }
+@media (min-width: 960px) { .commit-grid { grid-template-columns: 1fr 1.35fr 1fr; gap: 40px; } }
+@media (max-width: 959px) { .commit-grid { grid-template-columns: 1fr 1fr; } .commit-copy { grid-column: 1 / -1; order: -1; margin-bottom: 16px; } }
+
+.process-record { margin-top: clamp(48px, 6vw, 80px); }
+.process-record figcaption { margin-top: 12px; font-size: 13px; color: var(--text-3); }
+
+/* Order record: the product view rising out of the hero */
+.record { background: var(--surface); color: var(--text); border-radius: var(--r-panel); box-shadow: 0 0 0 1px var(--line), 0 24px 48px -28px rgba(16, 17, 19, .28); overflow: hidden; }
+.record-bar { display: flex; align-items: center; gap: 24px; height: 56px; padding: 0 24px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.record-id { font-family: var(--font-mono); font-size: 13px; color: var(--text-2); }
+.record-status { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font-weight: 500; }
+.record-status .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+.record-owner { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; color: var(--text-2); }
+.avatar { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: var(--cream); font-family: var(--font-mono); font-size: 12px; }
+.record-body { display: grid; gap: 32px; padding: 24px; }
+@media (min-width: 880px) { .record-body { grid-template-columns: 300px 1fr; gap: 48px; align-items: center; } }
+.record-title { font-family: var(--font-display); font-size: 24px; font-weight: 400; letter-spacing: -0.025em; letter-spacing: -0.01em; line-height: 1.2; }
+.record-facts { display: grid; gap: 8px; margin-top: 16px; }
+.record-facts div { display: grid; grid-template-columns: 96px 1fr; gap: 12px; font-size: 14px; }
+.record-facts dt { color: var(--text-3); }
+.record-facts dd { color: var(--text); font-variant-numeric: tabular-nums; }
+.route { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); }
+.route::before { content: ""; position: absolute; left: 6px; right: 6px; top: 5px; border-top: 1.5px dashed rgba(16, 17, 19, .28); }
+.stop { position: relative; display: grid; gap: 4px; justify-items: start; padding-right: 8px; }
+.stop-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--navy); box-shadow: 0 0 0 4px var(--surface); margin-bottom: 8px; }
+.stop.is-now .stop-dot { background: var(--gold); box-shadow: 0 0 0 4px var(--surface), 0 0 0 5px rgba(183, 139, 66, .5); }
+.stop-name { font-size: 14px; font-weight: 500; color: var(--text); }
+.stop-date { font-family: var(--font-mono); font-size: 12px; color: var(--text-3); }
+.stop.is-now .stop-date { color: var(--gold-ink); }
+.record-foot { display: flex; align-items: center; gap: 12px; padding: 16px 24px; border-top: 1px solid var(--line); background: var(--bg); font-size: 14px; color: var(--text); }
+.record-foot > span:first-child { color: var(--text-3); }
+.record-due { margin-left: auto; font-family: var(--font-mono); font-size: 12px; color: var(--text-3); }
+
+/* ---------- Sections ---------- */
+.section { padding-block: clamp(80px, 8vw, 128px); }
+.section--tight { padding-top: 0; }
+.section-head { display: grid; gap: 16px; margin-bottom: clamp(40px, 4vw, 64px); max-width: 680px; }
+.section-head p { color: var(--text-2); font-size: 19px; line-height: 1.55; }
+.section-head .link-arrow { margin-top: 8px; }
+.section-head--split { max-width: none; }
+.section-head--split > div { display: grid; gap: 16px; }
+@media (min-width: 900px) { .section-head--split { grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: end; } }
+
+/* ---------- Industry index ---------- */
+.directory { padding-top: clamp(80px, 8vw, 128px); }
+.directory-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.search-field { position: relative; display: flex; align-items: center; background: var(--surface); border: 1px solid var(--line-2); border-radius: 999px; transition: border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease); }
+.search-field:focus-within { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(16, 17, 19, .12); }
+.search-field > svg { position: absolute; left: 16px; width: 18px; height: 18px; color: var(--text-3); pointer-events: none; }
+.search-field input { flex: 1; min-width: 0; height: 44px; border: 0; background: transparent; padding: 0 16px 0 44px; font-size: 16px; outline: none; }
+.search-field input::placeholder { color: var(--text-3); }
+.dir-search { flex: 1 1 280px; max-width: 400px; }
+.seg { display: inline-flex; padding: 4px; gap: 4px; background: var(--raised); border-radius: 999px; }
+.seg button { min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; font-size: 14px; font-weight: 500; color: var(--text-2); cursor: pointer; transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease); }
+.seg button:hover { color: var(--text); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(16, 17, 19, .08), 0 0 0 1px var(--line); }
+@media (max-width: 600px) { .seg { display: grid; grid-template-columns: auto 1fr 1fr; width: 100%; } .seg button { padding: 0 8px; font-size: 14px; } .dir-search { max-width: none; } }
+.dir-count { font-size: 14px; color: var(--text-3); margin-bottom: 24px; min-height: 24px; }
+
+.index { display: grid; gap: 40px 64px; }
+@media (min-width: 900px) { .index { grid-template-columns: 1fr 1fr; } }
+.index-head { font-size: 14px; font-weight: 500; color: var(--text-2); padding-bottom: 12px; border-bottom: 1px solid var(--line-2); }
+.industry-row a { display: grid; grid-template-columns: 32px 20px 1fr 16px; gap: 16px; align-items: center; padding: 16px 12px; margin-inline: -12px; border-bottom: 1px solid var(--line); border-radius: var(--r); text-decoration: none; color: inherit; transition: background-color var(--fast) var(--ease); }
+.industry-row a:hover { background: var(--raised); }
+.industry-row:last-child a { border-bottom-color: transparent; }
+.row-num { font-family: var(--font-mono); font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.row-icon svg { width: 18px; height: 18px; color: var(--text-2); }
+.row-main { display: grid; gap: 2px; min-width: 0; }
+.row-name { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; font-size: 17px; font-weight: 500; color: var(--text); }
+.row-tag { font-size: 13px; font-weight: 500; color: var(--gold-ink); }
+.row-products { font-size: 14px; color: var(--text-2); line-height: 1.45; }
+.row-arrow svg { width: 16px; height: 16px; color: var(--text-3); transition: color var(--fast) var(--ease), transform var(--fast) var(--ease); }
+.industry-row a:hover .row-arrow svg { color: var(--navy); transform: translateX(2px); }
+.industry-row[hidden] { display: none; }
+
+.other-row { display: grid; grid-template-columns: 20px 1fr 16px; gap: 16px; align-items: center; margin-top: 32px; padding: 20px 24px; border: 1px dashed var(--line-2); border-radius: var(--r-card); text-decoration: none; color: inherit; transition: border-color var(--fast) var(--ease), background-color var(--fast) var(--ease); }
+.other-row:hover { border-color: rgba(16, 17, 19, .36); background: var(--surface); }
+.other-row svg { width: 18px; height: 18px; color: var(--text-2); }
+.other-row strong { display: block; font-weight: 500; font-size: 17px; }
+.other-row span span { font-size: 14px; color: var(--text-2); }
+.dir-empty { padding: 32px; border: 1px dashed var(--line-2); border-radius: var(--r-card); text-align: center; color: var(--text-2); }
+.dir-empty p + p { margin-top: 8px; }
+.dir-note { margin-top: 16px; max-width: 72ch; font-size: 14px; color: var(--text-3); }
+
+/* ---------- Services ---------- */
+.services { background: var(--surface); border-block: 1px solid var(--line); }
+.service-grid { display: grid; gap: 40px 32px; }
+@media (min-width: 640px) { .service-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1040px) { .service-grid { grid-template-columns: repeat(4, 1fr); } }
+.service { display: grid; gap: 12px; align-content: start; padding-top: 24px; border-top: 1px solid var(--line-2); }
+.service-icon { width: 18px; height: 18px; color: var(--text-2); margin-bottom: 8px; }
+.service h3 { font-family: var(--font-display); font-weight: 400; font-size: 24px; letter-spacing: -0.03em; }
+.service p { color: var(--text-2); font-size: 15px; }
+.service ul { margin-top: 8px; }
+.service li { padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--text-2); }
+
+/* ---------- Process: route timeline (signature) ---------- */
+.steps { position: relative; display: grid; gap: 32px; }
+.step { position: relative; display: grid; gap: 8px; align-content: start; padding-left: 32px; }
+.step::before { content: ""; position: absolute; left: 5px; top: 18px; bottom: -32px; border-left: 1.5px dashed rgba(16, 17, 19, .28); }
+.step:last-child::before { display: none; }
+.step-dot { position: absolute; left: 0; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--navy); box-shadow: 0 0 0 4px var(--bg); }
+.step:last-child .step-dot { background: var(--gold); }
+.step-num { font-family: var(--font-mono); font-size: 12px; color: var(--text-3); }
+.step p { font-size: 15px; color: var(--text-2); }
+@media (min-width: 1000px) {
+  .steps { grid-template-columns: repeat(6, 1fr); gap: 24px; }
+  .steps::before { content: ""; position: absolute; left: 6px; right: 0; top: 5px; border-top: 1.5px dashed rgba(16, 17, 19, .28); }
+  .step { padding-left: 0; padding-top: 32px; }
+  .step::before { display: none; }
+  .step-dot { top: 0; }
+}
+
+/* ---------- Freight ---------- */
+.video-band { position: relative; margin-bottom: 24px; border-radius: var(--r-panel); overflow: hidden; aspect-ratio: 21 / 8; background: #2a2c31; }
+.band-video { width: 100%; height: 100%; object-fit: cover; }
+.video-band figcaption { position: absolute; inset: auto 0 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 64px 28px 24px; background: linear-gradient(180deg, rgba(16, 17, 19, 0), rgba(16, 17, 19, .6)); }
+.band-line { color: #fff; font-size: clamp(18px, 1vw + 12px, 24px); letter-spacing: -0.02em; }
+.pill-label--light { color: #fff; border-color: rgba(255, 255, 255, .5); }
+@media (max-width: 700px) { .video-band { aspect-ratio: 4 / 3; } .video-band figcaption { padding: 48px 20px 20px; } }
+.video-dialog { width: min(1100px, calc(100vw - 32px)); padding: 0; border: 0; border-radius: var(--r-panel); background: #000; overflow: hidden; }
+.video-dialog::backdrop { background: rgba(16, 17, 19, .72); backdrop-filter: blur(4px); }
+.video-dialog video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.video-close { position: absolute; top: 12px; right: 12px; z-index: 1; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .9); color: var(--text); cursor: pointer; }
+.video-close svg { width: 18px; height: 18px; }
+.freight { background: var(--surface); border-block: 1px solid var(--line); }
+.freight-grid { display: grid; gap: 24px; }
+@media (min-width: 820px) { .freight-grid { grid-template-columns: 1fr 1fr; } }
+.freight-card { border: 1px solid var(--line); border-radius: var(--r-panel); overflow: hidden; background: var(--surface); }
+.freight-media { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+.freight-art { width: 100%; height: auto; aspect-ratio: 400 / 190; object-fit: cover; }
+.freight-body { padding: 24px; display: grid; gap: 12px; }
+.freight-body h3 { font-family: var(--font-display); font-weight: 400; font-size: 26px; letter-spacing: -0.03em; }
+.freight-body > p { color: var(--text-2); font-size: 15px; }
+.inco { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+.inco > span { color: var(--text-2); font-size: 15px; }
+.inco ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.inco li { font-family: var(--font-mono); font-size: 13px; padding: 4px 8px; border: 1px solid var(--line-2); border-radius: var(--r-sm); color: var(--text); }
+
+.tick-list { display: grid; gap: 12px; }
+.tick-list li { display: grid; grid-template-columns: 18px 1fr; gap: 12px; font-size: 15px; color: var(--text); }
+.tick-list svg { width: 16px; height: 16px; color: var(--text-2); margin-top: 4px; }
+.tick-list span { display: block; font-size: 14px; color: var(--text-2); }
+
+/* ---------- Why ---------- */
+.why-grid { display: grid; gap: 40px; }
+@media (min-width: 960px) { .why-grid { grid-template-columns: .9fr 1.1fr; gap: 80px; align-items: start; } .why-grid .section-head { position: sticky; top: calc(var(--header-h) + 32px); margin-bottom: 0; } }
+.why-item { display: grid; grid-template-columns: 20px 1fr; gap: 16px; padding: 24px 0; border-top: 1px solid var(--line); }
+.why-item:last-child { border-bottom: 1px solid var(--line); }
+.why-item > svg { width: 18px; height: 18px; color: var(--text-2); margin-top: 2px; }
+.why-item p { margin-top: 4px; color: var(--text-2); font-size: 15px; }
+
+/* ---------- RFQ ---------- */
+.rfq-section { background: var(--raised); }
+.rfq-wrap { display: grid; gap: 48px; }
+@media (min-width: 1000px) { .rfq-wrap { grid-template-columns: .8fr 1.2fr; gap: 64px; align-items: start; } }
+.rfq-aside h2 { margin: 16px 0; }
+.rfq-aside > p { color: var(--text-2); font-size: 19px; line-height: 1.55; }
+.rfq-points { display: grid; gap: 20px; margin-top: 40px; }
+.rfq-points li { display: grid; grid-template-columns: 20px 1fr; gap: 16px; }
+.rfq-points svg { width: 18px; height: 18px; color: var(--text-2); margin-top: 2px; }
+.rfq-points strong { display: block; font-weight: 500; }
+.rfq-points span { color: var(--text-2); font-size: 15px; }
+.rfq-contact { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line-2); font-size: 15px; color: var(--text-2); }
+.rfq-contact a { font-weight: 500; }
+
+.form-card { background: var(--surface); border-radius: var(--r-panel); box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgba(16, 17, 19, .06); overflow: hidden; }
+.form-progress { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
+.form-progress li { position: relative; display: flex; align-items: center; gap: 8px; padding: 16px 20px; font-size: 14px; font-weight: 500; color: var(--text-3); }
+.form-progress li + li { border-left: 1px solid var(--line); }
+.form-progress .dot { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-mono); font-size: 12px; border: 1px solid var(--line-2); flex: none; }
+.form-progress .dot svg { width: 12px; height: 12px; }
+.form-progress li[aria-current="step"] { color: var(--text); }
+.form-progress li[aria-current="step"] .dot { border-color: var(--navy); background: var(--navy); color: #fff; }
+.form-progress li[aria-current="step"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--navy); }
+.form-progress li.is-done { color: var(--text-2); }
+.form-progress li.is-done .dot { border-color: var(--ok); background: var(--ok); color: #fff; }
+.form-progress .step-label-short { display: none; }
+@media (max-width: 520px) { .form-progress .step-label-long { display: none; } .form-progress .step-label-short { display: inline; } .form-progress li { justify-content: center; padding: 12px 8px; } }
+
+.rfq-form { padding: clamp(20px, 3vw, 32px); }
+.form-step { border: 0; padding: 0; margin: 0; min-width: 0; }
+.form-step legend { padding: 0; font-family: var(--font-display); font-size: 26px; letter-spacing: -0.01em; color: var(--text); margin-bottom: 4px; }
+.step-hint { color: var(--text-2); font-size: 15px; margin-bottom: 24px; }
+.fields { display: grid; gap: 20px 16px; }
+@media (min-width: 640px) { .fields { grid-template-columns: 1fr 1fr; } .field--full { grid-column: 1 / -1; } }
+.field { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.field label, .field .label { font-weight: 500; font-size: 15px; color: var(--text); }
+.req { color: var(--danger); margin-left: 2px; }
+.opt { font-weight: 400; color: var(--text-3); font-size: 14px; margin-left: 4px; }
+.help { font-size: 14px; color: var(--text-3); }
+.input, .select, .textarea { width: 100%; min-height: 44px; padding: 12px; background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--r); font-size: 16px; color: var(--text); transition: border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease); }
+.textarea { min-height: 120px; resize: vertical; line-height: 1.5; }
+.select { appearance: none; -webkit-appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%234b5462' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 18px; cursor: pointer; }
+.input::placeholder, .textarea::placeholder { color: var(--text-3); }
+.input:hover, .select:hover, .textarea:hover { border-color: rgba(16, 17, 19, .32); }
+.input:focus, .select:focus, .textarea:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(16, 17, 19, .12); }
+.field.has-error .input, .field.has-error .select, .field.has-error .textarea { border-color: var(--danger); }
+.error-msg { display: none; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--danger); }
+.error-msg svg { width: 16px; height: 16px; flex: none; }
+.field.has-error .error-msg { display: flex; }
+.input-row { display: grid; grid-template-columns: 1fr 112px; gap: 8px; }
+.form-alert { display: none; gap: 12px; padding: 12px 16px; border-radius: var(--r); background: var(--danger-bg); color: var(--danger); font-size: 15px; margin-bottom: 24px; }
+.form-alert.is-visible { display: flex; }
+.form-alert svg { width: 18px; height: 18px; flex: none; margin-top: 3px; }
+
+.dropzone { position: relative; display: grid; place-items: center; gap: 8px; text-align: center; padding: 32px 16px; border: 1px dashed var(--line-2); border-radius: var(--r-card); background: var(--bg); color: var(--text-2); cursor: pointer; transition: border-color var(--fast) var(--ease), background-color var(--fast) var(--ease); }
+.dropzone:hover, .dropzone.is-drag { border-color: var(--navy); background: var(--raised); }
+.dropzone:focus-within { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(16, 17, 19, .12); }
+.dropzone input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.dropzone svg { width: 18px; height: 18px; color: var(--text-2); }
+.dropzone strong { color: var(--text); font-weight: 500; }
+.file-list { display: grid; gap: 8px; margin-top: 12px; }
+.file-list li { display: flex; align-items: center; gap: 12px; padding: 4px 4px 4px 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); font-size: 14px; }
+.file-list li svg { width: 16px; height: 16px; color: var(--text-3); flex: none; }
+.file-list .fname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-list .fsize { font-family: var(--font-mono); font-size: 12px; color: var(--text-3); }
+.file-remove { width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: var(--r-sm); background: transparent; cursor: pointer; color: var(--text-2); }
+.file-remove:hover { background: var(--danger-bg); color: var(--danger); }
+.check { display: grid; grid-template-columns: 20px 1fr; gap: 12px; align-items: start; font-size: 15px; color: var(--text-2); cursor: pointer; }
+.check input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--navy); cursor: pointer; }
+.consents { display: grid; gap: 16px; padding: 20px; background: var(--bg); border-radius: var(--r-card); }
+.form-nav { display: flex; align-items: center; gap: 12px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+.form-nav .spacer { flex: 1; }
+.form-nav .step-count { font-family: var(--font-mono); font-size: 12px; color: var(--text-3); }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.spinner { width: 16px; height: 16px; border: 2px solid rgba(8,23,42,.25); border-top-color: var(--night); border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.rfq-success { padding: clamp(24px, 3vw, 40px); display: grid; gap: 20px; }
+.success-icon { width: 48px; height: 48px; border-radius: 50%; background: #e5f1ea; color: var(--ok); display: grid; place-items: center; }
+.success-icon svg { width: 18px; height: 18px; }
+.rfq-success h3 { font-family: var(--font-display); font-weight: 400; font-size: 28px; letter-spacing: -0.03em; }
+.ref-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-radius: var(--r-card); background: var(--bg); }
+.ref-box dt { font-size: 13px; color: var(--text-3); }
+.ref-box dd { font-family: var(--font-mono); font-size: 20px; color: var(--text); }
+.next-list { counter-reset: n; display: grid; gap: 12px; }
+.next-list li { counter-increment: n; display: grid; grid-template-columns: 24px 1fr; gap: 12px; color: var(--text-2); }
+.next-list li::before { content: counter(n); font-family: var(--font-mono); font-size: 12px; color: var(--text-3); padding-top: 3px; }
+.demo-flag { font-size: 13px; color: var(--text-3); }
+
+/* ---------- Footer ---------- */
+/* Footer horizon: dusk sky, low sun, shimmering water, ships crossing */
+.footer-horizon { --hz: 74px; position: relative; height: 200px; overflow: hidden; background:
+  linear-gradient(180deg, #0c0d0f 0%, #18181c 35%, #3a3129 calc(100% - var(--hz) - 30px), #5c4733 calc(100% - var(--hz)), #15161a calc(100% - var(--hz)), #0f1012 100%); }
+.hz-stars i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; }
+.hz-sun { position: absolute; left: 72%; bottom: calc(var(--hz) - 60px); width: 520px; height: 120px; transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(232, 178, 104, .42), rgba(183, 139, 66, .14) 55%, rgba(183, 139, 66, 0)); }
+.hz-sun::after { content: ""; position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #f3cf93, #d9a25a 70%); box-shadow: 0 0 40px 10px rgba(230, 170, 90, .35); clip-path: inset(-60px -60px 50% -60px); }
+.hz-water { position: absolute; left: 0; right: 0; bottom: 0; height: var(--hz); overflow: hidden; }
+.hz-shimmer { position: absolute; inset: 0; background-repeat: repeat-x; animation: hz-drift linear infinite; }
+.hz-shimmer--a { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22900%22 height=%2272%22 viewBox=%220 0 900 72%22%3E%3Cpath d=%22M585.8 12.0h10.2%22 stroke=%22%23fff%22 stroke-opacity=%220.051%22 stroke-width=%220.80%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-314.2 12.0h10.2%22 stroke=%22%23fff%22 stroke-opacity=%220.051%22 stroke-width=%220.80%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M52.2 25.5h18.5%22 stroke=%22%23fff%22 stroke-opacity=%220.101%22 stroke-width=%221.03%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-847.8 25.5h18.5%22 stroke=%22%23fff%22 stroke-opacity=%220.101%22 stroke-width=%221.03%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M62.9 2.3h7.2%22 stroke=%22%23fff%22 stroke-opacity=%220.046%22 stroke-width=%220.64%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-837.1 2.3h7.2%22 stroke=%22%23fff%22 stroke-opacity=%220.046%22 stroke-width=%220.64%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M111.4 17.8h20.0%22 stroke=%22%23fff%22 stroke-opacity=%220.068%22 stroke-width=%220.90%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-788.6 17.8h20.0%22 stroke=%22%23fff%22 stroke-opacity=%220.068%22 stroke-width=%220.90%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M519.4 32.8h34.2%22 stroke=%22%23fff%22 stroke-opacity=%220.097%22 stroke-width=%221.15%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-380.6 32.8h34.2%22 stroke=%22%23fff%22 stroke-opacity=%220.097%22 stroke-width=%221.15%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M772.6 67.3h25.2%22 stroke=%22%23fff%22 stroke-opacity=%220.115%22 stroke-width=%221.72%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-127.4 67.3h25.2%22 stroke=%22%23fff%22 stroke-opacity=%220.115%22 stroke-width=%221.72%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M277.6 4.5h7.5%22 stroke=%22%23fff%22 stroke-opacity=%220.103%22 stroke-width=%220.68%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-622.4 4.5h7.5%22 stroke=%22%23fff%22 stroke-opacity=%220.103%22 stroke-width=%220.68%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M575.0 5.7h9.6%22 stroke=%22%23fff%22 stroke-opacity=%220.070%22 stroke-width=%220.70%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-325.0 5.7h9.6%22 stroke=%22%23fff%22 stroke-opacity=%220.070%22 stroke-width=%220.70%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M53.6 26.4h13.8%22 stroke=%22%23fff%22 stroke-opacity=%220.073%22 stroke-width=%221.04%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-846.4 26.4h13.8%22 stroke=%22%23fff%22 stroke-opacity=%220.073%22 stroke-width=%221.04%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M282.7 37.3h25.7%22 stroke=%22%23fff%22 stroke-opacity=%220.122%22 stroke-width=%221.22%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-617.3 37.3h25.7%22 stroke=%22%23fff%22 stroke-opacity=%220.122%22 stroke-width=%221.22%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M714.9 19.7h14.8%22 stroke=%22%23fff%22 stroke-opacity=%220.113%22 stroke-width=%220.93%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-185.1 19.7h14.8%22 stroke=%22%23fff%22 stroke-opacity=%220.113%22 stroke-width=%220.93%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M472.7 8.2h11.1%22 stroke=%22%23fff%22 stroke-opacity=%220.113%22 stroke-width=%220.74%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-427.3 8.2h11.1%22 stroke=%22%23fff%22 stroke-opacity=%220.113%22 stroke-width=%220.74%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M882.2 41.8h24.4%22 stroke=%22%23fff%22 stroke-opacity=%220.074%22 stroke-width=%221.30%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-17.8 41.8h24.4%22 stroke=%22%23fff%22 stroke-opacity=%220.074%22 stroke-width=%221.30%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M136.8 17.4h18.9%22 stroke=%22%23fff%22 stroke-opacity=%220.091%22 stroke-width=%220.89%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-763.2 17.4h18.9%22 stroke=%22%23fff%22 stroke-opacity=%220.091%22 stroke-width=%220.89%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M688.1 2.3h7.6%22 stroke=%22%23fff%22 stroke-opacity=%220.082%22 stroke-width=%220.64%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-211.9 2.3h7.6%22 stroke=%22%23fff%22 stroke-opacity=%220.082%22 stroke-width=%220.64%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M625.8 56.2h31.6%22 stroke=%22%23fff%22 stroke-opacity=%220.144%22 stroke-width=%221.54%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-274.2 56.2h31.6%22 stroke=%22%23fff%22 stroke-opacity=%220.144%22 stroke-width=%221.54%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M756.0 28.9h21.8%22 stroke=%22%23fff%22 stroke-opacity=%220.149%22 stroke-width=%221.08%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-144.0 28.9h21.8%22 stroke=%22%23fff%22 stroke-opacity=%220.149%22 stroke-width=%221.08%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M54.6 21.1h20.4%22 stroke=%22%23fff%22 stroke-opacity=%220.115%22 stroke-width=%220.95%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-845.4 21.1h20.4%22 stroke=%22%23fff%22 stroke-opacity=%220.115%22 stroke-width=%220.95%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M739.7 34.4h36.7%22 stroke=%22%23fff%22 stroke-opacity=%220.087%22 stroke-width=%221.17%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-160.3 34.4h36.7%22 stroke=%22%23fff%22 stroke-opacity=%220.087%22 stroke-width=%221.17%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M20.3 15.5h16.6%22 stroke=%22%23fff%22 stroke-opacity=%220.087%22 stroke-width=%220.86%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-879.7 15.5h16.6%22 stroke=%22%23fff%22 stroke-opacity=%220.087%22 stroke-width=%220.86%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M53.1 5.3h7.7%22 stroke=%22%23fff%22 stroke-opacity=%220.100%22 stroke-width=%220.69%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-846.9 5.3h7.7%22 stroke=%22%23fff%22 stroke-opacity=%220.100%22 stroke-width=%220.69%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M351.9 4.1h7.7%22 stroke=%22%23fff%22 stroke-opacity=%220.107%22 stroke-width=%220.67%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-548.1 4.1h7.7%22 stroke=%22%23fff%22 stroke-opacity=%220.107%22 stroke-width=%220.67%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M494.5 2.9h7.6%22 stroke=%22%23fff%22 stroke-opacity=%220.106%22 stroke-width=%220.65%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-405.5 2.9h7.6%22 stroke=%22%23fff%22 stroke-opacity=%220.106%22 stroke-width=%220.65%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M250.6 50.5h46.7%22 stroke=%22%23fff%22 stroke-opacity=%220.116%22 stroke-width=%221.44%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-649.4 50.5h46.7%22 stroke=%22%23fff%22 stroke-opacity=%220.116%22 stroke-width=%221.44%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M862.0 13.9h17.4%22 stroke=%22%23fff%22 stroke-opacity=%220.059%22 stroke-width=%220.83%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-38.0 13.9h17.4%22 stroke=%22%23fff%22 stroke-opacity=%220.059%22 stroke-width=%220.83%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M210.0 5.6h8.2%22 stroke=%22%23fff%22 stroke-opacity=%220.079%22 stroke-width=%220.69%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-690.0 5.6h8.2%22 stroke=%22%23fff%22 stroke-opacity=%220.079%22 stroke-width=%220.69%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M3.7 29.7h18.6%22 stroke=%22%23fff%22 stroke-opacity=%220.097%22 stroke-width=%221.09%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-896.3 29.7h18.6%22 stroke=%22%23fff%22 stroke-opacity=%220.097%22 stroke-width=%221.09%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M857.8 14.5h15.0%22 stroke=%22%23fff%22 stroke-opacity=%220.106%22 stroke-width=%220.84%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-42.2 14.5h15.0%22 stroke=%22%23fff%22 stroke-opacity=%220.106%22 stroke-width=%220.84%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M608.6 24.0h21.6%22 stroke=%22%23fff%22 stroke-opacity=%220.057%22 stroke-width=%221.00%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-291.4 24.0h21.6%22 stroke=%22%23fff%22 stroke-opacity=%220.057%22 stroke-width=%221.00%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M787.1 58.8h50.3%22 stroke=%22%23fff%22 stroke-opacity=%220.174%22 stroke-width=%221.58%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-112.9 58.8h50.3%22 stroke=%22%23fff%22 stroke-opacity=%220.174%22 stroke-width=%221.58%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M93.2 15.9h14.1%22 stroke=%22%23fff%22 stroke-opacity=%220.102%22 stroke-width=%220.86%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-806.8 15.9h14.1%22 stroke=%22%23fff%22 stroke-opacity=%220.102%22 stroke-width=%220.86%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M187.9 2.6h6.8%22 stroke=%22%23fff%22 stroke-opacity=%220.052%22 stroke-width=%220.64%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-712.1 2.6h6.8%22 stroke=%22%23fff%22 stroke-opacity=%220.052%22 stroke-width=%220.64%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M0.2 12.9h9.7%22 stroke=%22%23fff%22 stroke-opacity=%220.058%22 stroke-width=%220.81%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-899.8 12.9h9.7%22 stroke=%22%23fff%22 stroke-opacity=%220.058%22 stroke-width=%220.81%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M23.0 3.4h7.7%22 stroke=%22%23fff%22 stroke-opacity=%220.106%22 stroke-width=%220.66%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-877.0 3.4h7.7%22 stroke=%22%23fff%22 stroke-opacity=%220.106%22 stroke-width=%220.66%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M227.0 31.7h17.1%22 stroke=%22%23fff%22 stroke-opacity=%220.091%22 stroke-width=%221.13%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-673.0 31.7h17.1%22 stroke=%22%23fff%22 stroke-opacity=%220.091%22 stroke-width=%221.13%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M764.0 14.2h10.7%22 stroke=%22%23fff%22 stroke-opacity=%220.131%22 stroke-width=%220.84%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-136.0 14.2h10.7%22 stroke=%22%23fff%22 stroke-opacity=%220.131%22 stroke-width=%220.84%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M77.3 20.6h17.6%22 stroke=%22%23fff%22 stroke-opacity=%220.059%22 stroke-width=%220.94%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-822.7 20.6h17.6%22 stroke=%22%23fff%22 stroke-opacity=%220.059%22 stroke-width=%220.94%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M746.0 13.0h11.5%22 stroke=%22%23fff%22 stroke-opacity=%220.059%22 stroke-width=%220.82%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-154.0 13.0h11.5%22 stroke=%22%23fff%22 stroke-opacity=%220.059%22 stroke-width=%220.82%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M475.4 2.1h7.8%22 stroke=%22%23fff%22 stroke-opacity=%220.050%22 stroke-width=%220.64%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-424.6 2.1h7.8%22 stroke=%22%23fff%22 stroke-opacity=%220.050%22 stroke-width=%220.64%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M475.3 26.1h13.1%22 stroke=%22%23fff%22 stroke-opacity=%220.148%22 stroke-width=%221.03%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-424.7 26.1h13.1%22 stroke=%22%23fff%22 stroke-opacity=%220.148%22 stroke-width=%221.03%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M235.0 55.0h44.5%22 stroke=%22%23fff%22 stroke-opacity=%220.114%22 stroke-width=%221.52%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-665.0 55.0h44.5%22 stroke=%22%23fff%22 stroke-opacity=%220.114%22 stroke-width=%221.52%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M479.3 5.2h9.9%22 stroke=%22%23fff%22 stroke-opacity=%220.101%22 stroke-width=%220.69%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-420.7 5.2h9.9%22 stroke=%22%23fff%22 stroke-opacity=%220.101%22 stroke-width=%220.69%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M730.4 12.3h10.9%22 stroke=%22%23fff%22 stroke-opacity=%220.128%22 stroke-width=%220.81%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-169.6 12.3h10.9%22 stroke=%22%23fff%22 stroke-opacity=%220.128%22 stroke-width=%220.81%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M736.5 53.9h47.5%22 stroke=%22%23fff%22 stroke-opacity=%220.160%22 stroke-width=%221.50%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-163.5 53.9h47.5%22 stroke=%22%23fff%22 stroke-opacity=%220.160%22 stroke-width=%221.50%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M320.0 7.5h10.4%22 stroke=%22%23fff%22 stroke-opacity=%220.045%22 stroke-width=%220.72%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-580.0 7.5h10.4%22 stroke=%22%23fff%22 stroke-opacity=%220.045%22 stroke-width=%220.72%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M233.3 2.2h6.9%22 stroke=%22%23fff%22 stroke-opacity=%220.091%22 stroke-width=%220.64%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-666.7 2.2h6.9%22 stroke=%22%23fff%22 stroke-opacity=%220.091%22 stroke-width=%220.64%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M843.3 65.0h41.2%22 stroke=%22%23fff%22 stroke-opacity=%220.208%22 stroke-width=%221.68%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-56.7 65.0h41.2%22 stroke=%22%23fff%22 stroke-opacity=%220.208%22 stroke-width=%221.68%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M198.4 64.9h37.7%22 stroke=%22%23fff%22 stroke-opacity=%220.104%22 stroke-width=%221.68%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-701.6 64.9h37.7%22 stroke=%22%23fff%22 stroke-opacity=%220.104%22 stroke-width=%221.68%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M561.7 6.3h8.4%22 stroke=%22%23fff%22 stroke-opacity=%220.112%22 stroke-width=%220.70%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-338.3 6.3h8.4%22 stroke=%22%23fff%22 stroke-opacity=%220.112%22 stroke-width=%220.70%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M587.7 52.6h35.6%22 stroke=%22%23fff%22 stroke-opacity=%220.166%22 stroke-width=%221.48%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-312.3 52.6h35.6%22 stroke=%22%23fff%22 stroke-opacity=%220.166%22 stroke-width=%221.48%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M818.8 3.0h8.0%22 stroke=%22%23fff%22 stroke-opacity=%220.098%22 stroke-width=%220.65%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-81.2 3.0h8.0%22 stroke=%22%23fff%22 stroke-opacity=%220.098%22 stroke-width=%220.65%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M160.7 43.7h30.5%22 stroke=%22%23fff%22 stroke-opacity=%220.153%22 stroke-width=%221.33%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-739.3 43.7h30.5%22 stroke=%22%23fff%22 stroke-opacity=%220.153%22 stroke-width=%221.33%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M874.5 12.5h15.6%22 stroke=%22%23fff%22 stroke-opacity=%220.078%22 stroke-width=%220.81%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-25.5 12.5h15.6%22 stroke=%22%23fff%22 stroke-opacity=%220.078%22 stroke-width=%220.81%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M652.3 16.4h20.1%22 stroke=%22%23fff%22 stroke-opacity=%220.062%22 stroke-width=%220.87%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-247.7 16.4h20.1%22 stroke=%22%23fff%22 stroke-opacity=%220.062%22 stroke-width=%220.87%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M814.4 4.0h7.4%22 stroke=%22%23fff%22 stroke-opacity=%220.102%22 stroke-width=%220.67%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-85.6 4.0h7.4%22 stroke=%22%23fff%22 stroke-opacity=%220.102%22 stroke-width=%220.67%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M882.3 4.6h9.6%22 stroke=%22%23fff%22 stroke-opacity=%220.091%22 stroke-width=%220.68%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-17.7 4.6h9.6%22 stroke=%22%23fff%22 stroke-opacity=%220.091%22 stroke-width=%220.68%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M117.9 13.4h14.1%22 stroke=%22%23fff%22 stroke-opacity=%220.047%22 stroke-width=%220.82%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-782.1 13.4h14.1%22 stroke=%22%23fff%22 stroke-opacity=%220.047%22 stroke-width=%220.82%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M473.9 66.7h50.7%22 stroke=%22%23fff%22 stroke-opacity=%220.203%22 stroke-width=%221.71%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-426.1 66.7h50.7%22 stroke=%22%23fff%22 stroke-opacity=%220.203%22 stroke-width=%221.71%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M743.5 18.4h21.0%22 stroke=%22%23fff%22 stroke-opacity=%220.067%22 stroke-width=%220.91%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-156.5 18.4h21.0%22 stroke=%22%23fff%22 stroke-opacity=%220.067%22 stroke-width=%220.91%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M216.5 8.5h9.8%22 stroke=%22%23fff%22 stroke-opacity=%220.090%22 stroke-width=%220.74%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-683.5 8.5h9.8%22 stroke=%22%23fff%22 stroke-opacity=%220.090%22 stroke-width=%220.74%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M118.0 8.9h10.6%22 stroke=%22%23fff%22 stroke-opacity=%220.116%22 stroke-width=%220.75%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-782.0 8.9h10.6%22 stroke=%22%23fff%22 stroke-opacity=%220.116%22 stroke-width=%220.75%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M525.0 13.6h13.5%22 stroke=%22%23fff%22 stroke-opacity=%220.123%22 stroke-width=%220.83%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-375.0 13.6h13.5%22 stroke=%22%23fff%22 stroke-opacity=%220.123%22 stroke-width=%220.83%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M451.5 17.6h20.8%22 stroke=%22%23fff%22 stroke-opacity=%220.095%22 stroke-width=%220.89%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-448.5 17.6h20.8%22 stroke=%22%23fff%22 stroke-opacity=%220.095%22 stroke-width=%220.89%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M396.1 24.6h12.6%22 stroke=%22%23fff%22 stroke-opacity=%220.069%22 stroke-width=%221.01%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-503.9 24.6h12.6%22 stroke=%22%23fff%22 stroke-opacity=%220.069%22 stroke-width=%221.01%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M155.1 2.0h7.5%22 stroke=%22%23fff%22 stroke-opacity=%220.074%22 stroke-width=%220.63%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-744.9 2.0h7.5%22 stroke=%22%23fff%22 stroke-opacity=%220.074%22 stroke-width=%220.63%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M293.4 41.4h31.3%22 stroke=%22%23fff%22 stroke-opacity=%220.119%22 stroke-width=%221.29%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-606.6 41.4h31.3%22 stroke=%22%23fff%22 stroke-opacity=%220.119%22 stroke-width=%221.29%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M95.5 27.0h26.4%22 stroke=%22%23fff%22 stroke-opacity=%220.108%22 stroke-width=%221.05%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-804.5 27.0h26.4%22 stroke=%22%23fff%22 stroke-opacity=%220.108%22 stroke-width=%221.05%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M695.0 8.4h9.6%22 stroke=%22%23fff%22 stroke-opacity=%220.084%22 stroke-width=%220.74%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-205.0 8.4h9.6%22 stroke=%22%23fff%22 stroke-opacity=%220.084%22 stroke-width=%220.74%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M821.2 27.5h26.4%22 stroke=%22%23fff%22 stroke-opacity=%220.097%22 stroke-width=%221.06%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-78.8 27.5h26.4%22 stroke=%22%23fff%22 stroke-opacity=%220.097%22 stroke-width=%221.06%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M460.9 31.6h24.3%22 stroke=%22%23fff%22 stroke-opacity=%220.127%22 stroke-width=%221.13%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-439.1 31.6h24.3%22 stroke=%22%23fff%22 stroke-opacity=%220.127%22 stroke-width=%221.13%22 stroke-linecap=%22round%22/%3E%3C/svg%3E"); background-size: 900px 72px; --tile: 900px; animation-duration: 38s; }
+.hz-shimmer--b { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22640%22 height=%2272%22 viewBox=%220 0 640 72%22%3E%3Cpath d=%22M406.4 5.2h9.6%22 stroke=%22%23fff%22 stroke-opacity=%220.057%22 stroke-width=%220.69%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-233.6 5.2h9.6%22 stroke=%22%23fff%22 stroke-opacity=%220.057%22 stroke-width=%220.69%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M517.0 7.0h11.4%22 stroke=%22%23fff%22 stroke-opacity=%220.060%22 stroke-width=%220.72%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-123.0 7.0h11.4%22 stroke=%22%23fff%22 stroke-opacity=%220.060%22 stroke-width=%220.72%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M2.0 23.3h15.5%22 stroke=%22%23fff%22 stroke-opacity=%220.063%22 stroke-width=%220.99%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-638.0 23.3h15.5%22 stroke=%22%23fff%22 stroke-opacity=%220.063%22 stroke-width=%220.99%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M508.0 29.4h14.8%22 stroke=%22%23fff%22 stroke-opacity=%220.056%22 stroke-width=%221.09%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-132.0 29.4h14.8%22 stroke=%22%23fff%22 stroke-opacity=%220.056%22 stroke-width=%221.09%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M638.4 7.7h8.2%22 stroke=%22%23fff%22 stroke-opacity=%220.074%22 stroke-width=%220.73%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-1.6 7.7h8.2%22 stroke=%22%23fff%22 stroke-opacity=%220.074%22 stroke-width=%220.73%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M21.8 56.2h42.5%22 stroke=%22%23fff%22 stroke-opacity=%220.080%22 stroke-width=%221.54%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-618.2 56.2h42.5%22 stroke=%22%23fff%22 stroke-opacity=%220.080%22 stroke-width=%221.54%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M609.3 22.8h13.5%22 stroke=%22%23fff%22 stroke-opacity=%220.062%22 stroke-width=%220.98%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-30.7 22.8h13.5%22 stroke=%22%23fff%22 stroke-opacity=%220.062%22 stroke-width=%220.98%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M79.9 4.9h9.8%22 stroke=%22%23fff%22 stroke-opacity=%220.081%22 stroke-width=%220.68%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-560.1 4.9h9.8%22 stroke=%22%23fff%22 stroke-opacity=%220.081%22 stroke-width=%220.68%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M219.5 19.7h18.0%22 stroke=%22%23fff%22 stroke-opacity=%220.068%22 stroke-width=%220.93%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-420.5 19.7h18.0%22 stroke=%22%23fff%22 stroke-opacity=%220.068%22 stroke-width=%220.93%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M554.2 5.9h7.7%22 stroke=%22%23fff%22 stroke-opacity=%220.044%22 stroke-width=%220.70%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-85.8 5.9h7.7%22 stroke=%22%23fff%22 stroke-opacity=%220.044%22 stroke-width=%220.70%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M620.0 46.6h24.1%22 stroke=%22%23fff%22 stroke-opacity=%220.123%22 stroke-width=%221.38%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-20.0 46.6h24.1%22 stroke=%22%23fff%22 stroke-opacity=%220.123%22 stroke-width=%221.38%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M371.7 44.2h38.8%22 stroke=%22%23fff%22 stroke-opacity=%220.106%22 stroke-width=%221.34%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-268.3 44.2h38.8%22 stroke=%22%23fff%22 stroke-opacity=%220.106%22 stroke-width=%221.34%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M529.3 3.9h8.2%22 stroke=%22%23fff%22 stroke-opacity=%220.041%22 stroke-width=%220.67%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-110.7 3.9h8.2%22 stroke=%22%23fff%22 stroke-opacity=%220.041%22 stroke-width=%220.67%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M262.1 61.4h56.5%22 stroke=%22%23fff%22 stroke-opacity=%220.087%22 stroke-width=%221.62%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-377.9 61.4h56.5%22 stroke=%22%23fff%22 stroke-opacity=%220.087%22 stroke-width=%221.62%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M636.7 19.6h15.8%22 stroke=%22%23fff%22 stroke-opacity=%220.061%22 stroke-width=%220.93%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-3.3 19.6h15.8%22 stroke=%22%23fff%22 stroke-opacity=%220.061%22 stroke-width=%220.93%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M459.6 2.1h6.7%22 stroke=%22%23fff%22 stroke-opacity=%220.082%22 stroke-width=%220.64%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-180.4 2.1h6.7%22 stroke=%22%23fff%22 stroke-opacity=%220.082%22 stroke-width=%220.64%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M352.3 22.6h18.9%22 stroke=%22%23fff%22 stroke-opacity=%220.088%22 stroke-width=%220.98%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-287.7 22.6h18.9%22 stroke=%22%23fff%22 stroke-opacity=%220.088%22 stroke-width=%220.98%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M356.2 7.3h10.7%22 stroke=%22%23fff%22 stroke-opacity=%220.066%22 stroke-width=%220.72%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-283.8 7.3h10.7%22 stroke=%22%23fff%22 stroke-opacity=%220.066%22 stroke-width=%220.72%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M222.9 5.7h8.1%22 stroke=%22%23fff%22 stroke-opacity=%220.082%22 stroke-width=%220.70%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-417.1 5.7h8.1%22 stroke=%22%23fff%22 stroke-opacity=%220.082%22 stroke-width=%220.70%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M196.2 13.2h14.4%22 stroke=%22%23fff%22 stroke-opacity=%220.040%22 stroke-width=%220.82%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-443.8 13.2h14.4%22 stroke=%22%23fff%22 stroke-opacity=%220.040%22 stroke-width=%220.82%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M497.3 2.7h8.1%22 stroke=%22%23fff%22 stroke-opacity=%220.049%22 stroke-width=%220.64%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-142.7 2.7h8.1%22 stroke=%22%23fff%22 stroke-opacity=%220.049%22 stroke-width=%220.64%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M575.2 37.6h31.8%22 stroke=%22%23fff%22 stroke-opacity=%220.118%22 stroke-width=%221.23%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-64.8 37.6h31.8%22 stroke=%22%23fff%22 stroke-opacity=%220.118%22 stroke-width=%221.23%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M615.3 16.8h20.9%22 stroke=%22%23fff%22 stroke-opacity=%220.072%22 stroke-width=%220.88%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-24.7 16.8h20.9%22 stroke=%22%23fff%22 stroke-opacity=%220.072%22 stroke-width=%220.88%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M240.4 57.1h38.5%22 stroke=%22%23fff%22 stroke-opacity=%220.073%22 stroke-width=%221.55%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-399.6 57.1h38.5%22 stroke=%22%23fff%22 stroke-opacity=%220.073%22 stroke-width=%221.55%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M44.4 56.3h26.2%22 stroke=%22%23fff%22 stroke-opacity=%220.125%22 stroke-width=%221.54%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-595.6 56.3h26.2%22 stroke=%22%23fff%22 stroke-opacity=%220.125%22 stroke-width=%221.54%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M535.7 46.0h31.9%22 stroke=%22%23fff%22 stroke-opacity=%220.050%22 stroke-width=%221.37%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-104.3 46.0h31.9%22 stroke=%22%23fff%22 stroke-opacity=%220.050%22 stroke-width=%221.37%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M268.5 8.8h9.9%22 stroke=%22%23fff%22 stroke-opacity=%220.041%22 stroke-width=%220.75%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-371.5 8.8h9.9%22 stroke=%22%23fff%22 stroke-opacity=%220.041%22 stroke-width=%220.75%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M575.5 2.7h7.3%22 stroke=%22%23fff%22 stroke-opacity=%220.082%22 stroke-width=%220.65%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-64.5 2.7h7.3%22 stroke=%22%23fff%22 stroke-opacity=%220.082%22 stroke-width=%220.65%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M161.4 43.3h30.3%22 stroke=%22%23fff%22 stroke-opacity=%220.125%22 stroke-width=%221.32%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-478.6 43.3h30.3%22 stroke=%22%23fff%22 stroke-opacity=%220.125%22 stroke-width=%221.32%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M18.1 24.8h23.9%22 stroke=%22%23fff%22 stroke-opacity=%220.052%22 stroke-width=%221.01%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-621.9 24.8h23.9%22 stroke=%22%23fff%22 stroke-opacity=%220.052%22 stroke-width=%221.01%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M564.1 52.4h46.0%22 stroke=%22%23fff%22 stroke-opacity=%220.102%22 stroke-width=%221.47%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-75.9 52.4h46.0%22 stroke=%22%23fff%22 stroke-opacity=%220.102%22 stroke-width=%221.47%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M543.6 17.9h17.2%22 stroke=%22%23fff%22 stroke-opacity=%220.055%22 stroke-width=%220.90%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-96.4 17.9h17.2%22 stroke=%22%23fff%22 stroke-opacity=%220.055%22 stroke-width=%220.90%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M491.7 25.4h17.0%22 stroke=%22%23fff%22 stroke-opacity=%220.039%22 stroke-width=%221.02%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-148.3 25.4h17.0%22 stroke=%22%23fff%22 stroke-opacity=%220.039%22 stroke-width=%221.02%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M15.0 37.8h38.7%22 stroke=%22%23fff%22 stroke-opacity=%220.090%22 stroke-width=%221.23%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-625.0 37.8h38.7%22 stroke=%22%23fff%22 stroke-opacity=%220.090%22 stroke-width=%221.23%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M374.0 34.2h33.3%22 stroke=%22%23fff%22 stroke-opacity=%220.061%22 stroke-width=%221.17%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-266.0 34.2h33.3%22 stroke=%22%23fff%22 stroke-opacity=%220.061%22 stroke-width=%221.17%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M579.6 16.7h20.5%22 stroke=%22%23fff%22 stroke-opacity=%220.043%22 stroke-width=%220.88%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-60.4 16.7h20.5%22 stroke=%22%23fff%22 stroke-opacity=%220.043%22 stroke-width=%220.88%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M16.2 3.2h7.0%22 stroke=%22%23fff%22 stroke-opacity=%220.054%22 stroke-width=%220.65%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-623.8 3.2h7.0%22 stroke=%22%23fff%22 stroke-opacity=%220.054%22 stroke-width=%220.65%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M419.4 4.4h9.6%22 stroke=%22%23fff%22 stroke-opacity=%220.037%22 stroke-width=%220.67%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-220.6 4.4h9.6%22 stroke=%22%23fff%22 stroke-opacity=%220.037%22 stroke-width=%220.67%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M316.1 25.8h17.9%22 stroke=%22%23fff%22 stroke-opacity=%220.054%22 stroke-width=%221.03%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-323.9 25.8h17.9%22 stroke=%22%23fff%22 stroke-opacity=%220.054%22 stroke-width=%221.03%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M241.8 5.2h7.9%22 stroke=%22%23fff%22 stroke-opacity=%220.070%22 stroke-width=%220.69%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-398.2 5.2h7.9%22 stroke=%22%23fff%22 stroke-opacity=%220.070%22 stroke-width=%220.69%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M455.0 26.6h13.6%22 stroke=%22%23fff%22 stroke-opacity=%220.101%22 stroke-width=%221.04%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-185.0 26.6h13.6%22 stroke=%22%23fff%22 stroke-opacity=%220.101%22 stroke-width=%221.04%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M5.0 46.0h41.0%22 stroke=%22%23fff%22 stroke-opacity=%220.085%22 stroke-width=%221.37%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-635.0 46.0h41.0%22 stroke=%22%23fff%22 stroke-opacity=%220.085%22 stroke-width=%221.37%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M112.2 2.6h8.0%22 stroke=%22%23fff%22 stroke-opacity=%220.067%22 stroke-width=%220.64%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-527.8 2.6h8.0%22 stroke=%22%23fff%22 stroke-opacity=%220.067%22 stroke-width=%220.64%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M200.7 8.6h12.0%22 stroke=%22%23fff%22 stroke-opacity=%220.034%22 stroke-width=%220.74%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-439.3 8.6h12.0%22 stroke=%22%23fff%22 stroke-opacity=%220.034%22 stroke-width=%220.74%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M576.5 15.7h13.1%22 stroke=%22%23fff%22 stroke-opacity=%220.053%22 stroke-width=%220.86%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-63.5 15.7h13.1%22 stroke=%22%23fff%22 stroke-opacity=%220.053%22 stroke-width=%220.86%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M606.9 23.2h20.0%22 stroke=%22%23fff%22 stroke-opacity=%220.044%22 stroke-width=%220.99%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-33.1 23.2h20.0%22 stroke=%22%23fff%22 stroke-opacity=%220.044%22 stroke-width=%220.99%22 stroke-linecap=%22round%22/%3E%3C/svg%3E"); background-size: 640px 72px; --tile: -640px; animation-duration: 24s; }
+.hz-glint { position: absolute; left: 72%; top: 0; bottom: 0; width: 220px; transform: translateX(-50%);
+  background: repeating-linear-gradient(180deg, rgba(240, 190, 120, .55) 0 1.5px, transparent 1.5px 6px);
+  -webkit-mask-image: radial-gradient(ellipse 50% 100% at 50% 0, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse 50% 100% at 50% 0, #000 20%, transparent 75%); opacity: .85; }
+@keyframes hz-drift { from { background-position-x: 0; } to { background-position-x: var(--tile); } }
+.hz-lane { position: absolute; inset: 0; }
+.hz-ship { position: absolute; left: 0; bottom: var(--hz); will-change: transform; }
+.hz-ship svg { display: block; width: 100%; height: auto; }
+.hz-ship--near { width: 280px; animation: hz-sail 64s linear -24s infinite; }
+.hz-ship--far { width: 92px; bottom: calc(var(--hz) + 1px); opacity: .55; animation: hz-sail-back 150s linear -60s infinite; }
+.hz-ship--far svg { transform: scaleX(-1); }
+.hz-bob { position: relative; animation: hz-bob 5s ease-in-out infinite; transform-origin: 50% 100%; }
+.hz-reflect { position: absolute; left: 0; right: 0; top: 100%; transform: scaleY(-.55); transform-origin: top; opacity: .28; filter: blur(.6px);
+  -webkit-mask-image: linear-gradient(0deg, #000, transparent 85%); mask-image: linear-gradient(0deg, #000, transparent 85%); }
+@keyframes hz-sail { from { transform: translateX(-320px); } to { transform: translateX(calc(100vw + 40px)); } }
+@keyframes hz-sail-back { from { transform: translateX(calc(100vw + 20px)); } to { transform: translateX(-120px); } }
+@keyframes hz-bob { 0%, 100% { transform: translateY(0) rotate(-.25deg); } 50% { transform: translateY(1.5px) rotate(.3deg); } }
+.footer-horizon + .footer-grid { border-top: 1px solid rgba(255, 255, 255, .06); }
+@media (max-width: 700px) { .footer-horizon { height: 156px; --hz: 56px; } .hz-ship--near { width: 190px; animation-duration: 40s; animation-delay: -15s; } .hz-sun { left: 76%; width: 300px; } .hz-glint { left: 76%; width: 140px; } }
+@media (prefers-reduced-motion: reduce) { .hz-ship--near { animation: none; transform: translateX(18vw); } .hz-ship--far { animation: none; transform: translateX(62vw); } .hz-shimmer, .hz-glint, .hz-bob { animation: none; } }
+.site-footer { background: var(--night); color: var(--on-dark-2); font-size: 15px; }
+.site-footer a { color: var(--on-dark); text-decoration: none; }
+.site-footer a:hover { color: #fff; text-decoration: underline; }
+.footer-grid { display: grid; gap: 40px; padding-top: 40px; padding-bottom: 64px; }
+@media (min-width: 800px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
+.site-footer .brand { color: var(--on-dark); margin-bottom: 20px; }
+.site-footer .brand-name span { color: var(--on-dark-2); }
+.footer-tag { font-family: var(--font-display); font-size: 22px; font-weight: 300; letter-spacing: -0.02em; color: var(--cream); line-height: 1.3; max-width: 24ch; }
+.footer-meta { margin-top: 12px; font-size: 14px; }
+.footer-col h2 { font-family: var(--font-body); font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--on-dark-2); margin-bottom: 12px; }
+.footer-col ul { display: grid; gap: 4px; }
+.footer-col a { display: inline-flex; min-height: 32px; align-items: center; }
+.footer-legal { border-top: 1px solid rgba(255,255,255,.08); padding-block: 24px; display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; font-size: 14px; color: #8a8d95; }
+.footer-legal ul { display: flex; gap: 24px; }
+
+.mobile-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom)); background: rgba(244,244,246,.96); border-top: 1px solid var(--line); backdrop-filter: blur(8px); transform: translateY(110%); transition: transform var(--enter) var(--ease); }
+.mobile-cta.is-visible { transform: none; }
+@media (min-width: 960px) { .mobile-cta { display: none; } }
+
+/* ---------- Industry page ---------- */
+.ind-hero { padding-top: clamp(32px, 4vw, 56px); padding-bottom: clamp(64px, 6vw, 96px); }
+.breadcrumb { font-size: 14px; color: var(--text-3); margin-bottom: 32px; }
+.breadcrumb ol { display: flex; flex-wrap: wrap; gap: 8px; }
+.breadcrumb li + li::before { content: "/"; margin-right: 8px; color: var(--line-2); }
+.breadcrumb a { color: var(--text-2); }
+.ind-hero-grid { display: grid; gap: 48px; align-items: center; }
+@media (min-width: 1000px) { .ind-hero-grid { grid-template-columns: 1.2fr .8fr; gap: 64px; } }
+.kicker { display: flex; gap: 12px; align-items: baseline; font-size: 15px; color: var(--text-2); margin-bottom: 24px; }
+.ind-hero h1 { font-size: clamp(36px, 2.8vw + 20px, 60px); letter-spacing: -0.04em; max-inline-size: 18ch; }
+.ind-hero .hero-lede { margin-top: 24px; max-width: 36rem; font-size: 18px; color: var(--text-2); animation: none; }
+.ind-hero .hero-actions { animation: none; }
+.ind-panel { position: relative; background: var(--raised); color: var(--text); border-radius: var(--r-panel); padding: 32px; overflow: hidden; }
+.ind-panel .panel-route { position: absolute; top: 16px; right: 12px; width: 200px; height: auto; }
+.ind-icon { display: block; margin-bottom: 24px; color: var(--text); }
+.ind-icon svg { width: 18px; height: 18px; }
+.ind-panel h2 { font-size: 15px; font-weight: 500; color: var(--text-2); }
+.ind-panel ul { display: grid; gap: 8px; margin-top: 12px; }
+.ind-panel li { display: flex; gap: 12px; color: var(--text); }
+.ind-panel li svg { width: 16px; height: 16px; color: var(--text-2); flex: none; margin-top: 5px; }
+.chip-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--r-sm); font-size: 15px; font-weight: 500; color: var(--text); }
+.ind-section-grid { display: grid; gap: 24px; }
+@media (min-width: 900px) { .ind-section-grid { grid-template-columns: 1fr 1fr; } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); padding: clamp(24px, 3vw, 32px); }
+.panel h2 { font-size: 28px; margin-bottom: 8px; }
+.panel > p { color: var(--text-2); margin-bottom: 24px; font-size: 15px; }
+.compliance { display: flex; gap: 12px; margin-top: 32px; padding: 16px 20px; border-radius: var(--r-card); background: var(--raised); color: var(--text); font-size: 15px; }
+.compliance svg { width: 18px; height: 18px; flex: none; margin-top: 3px; color: var(--text-2); }
+.related-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.related-link { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); text-decoration: none; color: var(--text); font-weight: 500; transition: border-color var(--fast) var(--ease); }
+.related-link:hover { border-color: rgba(16, 17, 19, .32); color: var(--text); }
+.related-link svg { width: 18px; height: 18px; color: var(--text-2); }
+
+/* Legal pages */
+.prose { max-width: 720px; }
+.prose h1 { font-size: 44px; margin-bottom: 24px; }
+.prose h2 { font-size: 24px; margin: 40px 0 12px; }
+.prose p, .prose li { color: var(--text-2); }
+.prose p + p { margin-top: 12px; }
+.prose ul { list-style: disc; padding-left: 20px; display: grid; gap: 8px; }
+.draft-banner { padding: 16px 20px; background: var(--raised); border-radius: var(--r-card); color: var(--text); margin-bottom: 32px; font-size: 15px; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 879px) {
+  .record-owner { display: none; }
+  .record-bar { gap: 16px; }
+  .record-facts div { grid-template-columns: 88px 1fr; }
+  .route { grid-template-columns: repeat(6, 1fr); }
+  .stop-name, .stop-date { display: none; }
+  .stop.is-now { grid-column: span 1; }
+  .route::after { content: "Delivery · on water"; position: absolute; right: 0; top: 24px; font-family: var(--font-mono); font-size: 12px; color: var(--gold-ink); }
+  .route { padding-bottom: 28px; }
+}
+@media (max-width: 760px) {
+  :root { --frame-pad: 8px; }
+  .hero-frame { min-height: 0; padding-top: calc(var(--header-h) + 24px); }
+  .hero-art { position: relative; inset: auto; order: 2; height: 320px; margin-top: 8px; z-index: 0; }
+  .hero-art::after { background: linear-gradient(180deg, #eceef1 0%, rgba(236, 238, 241, 0) 30%); }
+  .hero-photo { object-position: 62% 55%; }
+  .hero-inner { display: contents; }
+  .hero-copy, .hero-foot { padding-inline: calc(var(--gutter) + 4px); }
+  .hero-foot { order: 3; position: relative; z-index: 1; margin-top: -72px; padding-block: 0 20px; }
+  .hero-lede { display: none; }
+  .stat-card { width: 100%; justify-content: space-between; }
+  .hero-actions .btn { width: 100%; }
+  .record-foot { flex-wrap: wrap; }
+  .record-due { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+@media print { .site-header, .mobile-cta, .hero-art, .footer-horizon { display: none; } .hero { background: none; color: var(--text); } }
+
+/* Touch: 44px targets on coarse pointers (phones, tablets) */
+@media (pointer: coarse) {
+  .seg button, .nav-list a, .btn-sm, .chip, .footer-col a, .footer-legal a, .breadcrumb a { min-height: 44px; }
+  .breadcrumb a, .footer-legal a { display: inline-flex; align-items: center; }
+}
+
+/* Focus ring stays visible on dark surfaces */
+.site-footer :focus-visible, .video-band :focus-visible, .video-dialog :focus-visible { outline-color: #fff; }
