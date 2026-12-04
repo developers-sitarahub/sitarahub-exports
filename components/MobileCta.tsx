@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-/** Sticky "Submit your requirement" bar on phones: shows once the hero has gone, hides over the form. */
+/** Sticky "Contact us" bar on phones: shows once the hero has gone, hides over the form. */
 export default function MobileCta({ href = "#rfq" }: { href?: string }) {
   const [visible, setVisible] = useState(false);
   const pathname = usePathname();
@@ -33,7 +33,7 @@ export default function MobileCta({ href = "#rfq" }: { href?: string }) {
   return (
     <div className={`mobile-cta${visible ? " is-visible" : ""}`}>
       <a className="btn btn-primary btn-block" href={href}>
-        Submit your requirement
+        Contact us
       </a>
     </div>
   );

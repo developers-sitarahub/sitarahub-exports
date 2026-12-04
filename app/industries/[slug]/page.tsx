@@ -56,7 +56,7 @@ export default async function IndustryPage({ params }: Props) {
                 <h1>{i.title}</h1>
                 <p className="hero-lede">{i.lede}</p>
                 <div className="hero-actions">
-                  <a className="btn btn-primary" href="#rfq">Request a quote<Icon name="arrow-right" /></a>
+                  <a className="btn btn-primary" href="#rfq">Contact us<Icon name="arrow-right" /></a>
                   <a className="btn btn-outline" href="#brief">What to send us</a>
                 </div>
               </div>

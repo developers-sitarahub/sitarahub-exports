@@ -2,10 +2,7 @@ import Directory from "@/components/Directory";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { Icon } from "@/components/Icon";
-import OrderRecord from "@/components/OrderRecord";
 import RfqSection from "@/components/RfqSection";
-import { ConsultLink } from "@/components/RfqEvents";
-import { BandVideo } from "@/components/Video";
 import { photo, srcset } from "@/lib/media";
 
 const Veil = () => <span className="fill-veil" aria-hidden="true" />;
@@ -41,7 +38,6 @@ const FREIGHT = [
 
 const WHY = [
   ["user-check", "One accountable owner", "A named owner for every enquiry, from first reply to shipment."],
-  ["layers", "Sixteen industries, one desk", "Consumer and industrial categories under one sourcing partner."],
   ["clipboard", "Quality checked before shipment", "Inspections planned against your approved sample."],
   ["shield", "Honest feasibility", "If a requirement isn't a fit, we say so early."],
   ["lock", "Confidential specifications", "Tech packs and pricing are shared only with approved partners."],
@@ -62,15 +58,9 @@ export default function Home() {
             <div className="container hero-inner">
               <div className="hero-copy">
                 <h1 className="hero-title" id="hero-title">Source from India, deliver worldwide</h1>
+                <p className="hero-lede">One contract across 16 industries, with a single team from specification to port</p>
                 <div className="hero-actions">
-                  <a className="btn btn-primary" href="#rfq">Submit your requirement<Icon name="arrow-right" /></a>
-                  <ConsultLink className="btn btn-glass">Book a sourcing consultation</ConsultLink>
-                </div>
-              </div>
-              <div className="hero-foot">
-                <p className="hero-lede">One accountable team from specification to port</p>
-                <div className="stat-card">
-                  <div><span className="stat-num">16</span><span className="stat-label">Industries sourced from one desk</span></div>
+                  <a className="btn btn-primary" href="#rfq">Contact us<Icon name="arrow-right" /></a>
                 </div>
               </div>
             </div>
@@ -85,34 +75,23 @@ export default function Home() {
           </div>
           <div className="container commit-inner">
             <div className="commit-corner">
-              <span className="pill-label pill-label--light">Our commitment</span>
               <h2 id="commit-title">One accountable team in India</h2>
-              <p>Sample to shipment, under one roof.</p>
-              <a className="btn btn-light" href="#industries">Explore industries<Icon name="arrow-right" /></a>
+              <p>Sample to shipment, under one roof</p>
             </div>
           </div>
         </section>
 
         <section className="section directory" id="industries" aria-labelledby="ind-title">
           <div className="container">
-            <div className="section-head section-head--split">
-              <div>
-                <span className="pill-label">Industries</span>
-                <h2 id="ind-title">Sixteen industries, sourced from one desk</h2>
-              </div>
-              <p>Product families and direct enquiry guides by category</p>
-            </div>
-            <Directory />
-            <p className="dir-note">Enquiry-led sourcing. Controlled or restricted goods are not handled.</p>
+            <Directory title={<h2 id="ind-title">Sixteen industries, one desk</h2>} />
+            <p className="dir-note">Controlled or restricted goods are not handled</p>
           </div>
         </section>
 
         <section className="section services" id="services" aria-labelledby="svc-title">
           <div className="container">
             <div className="section-head">
-              <span className="pill-label">Services</span>
               <h2 id="svc-title">Four ways to work with us</h2>
-              <p>Four engagement models, one point of accountability</p>
             </div>
             <div className="service-grid">
               {SERVICES.map(([ic, t, d, bl]) => (
@@ -130,9 +109,7 @@ export default function Home() {
         <section className="section process" id="process" aria-labelledby="proc-title">
           <div className="container">
             <div className="section-head">
-              <span className="pill-label">Process</span>
               <h2 id="proc-title">From requirement to delivery in six stages</h2>
-              <p>Clear ownership and milestone visibility at every stage</p>
             </div>
             <ol className="steps">
               {STEPS.map(([t, d], n) => (
@@ -144,27 +121,14 @@ export default function Home() {
                 </li>
               ))}
             </ol>
-            <figure className="process-record">
-              <OrderRecord />
-              <figcaption>Sample order manifest</figcaption>
-            </figure>
           </div>
         </section>
 
         <section className="section freight" id="freight" aria-labelledby="freight-title">
           <div className="container">
-            <div className="section-head section-head--split">
-              <div>
-                <span className="pill-label">Logistics</span>
-                <h2 id="freight-title">Shipped by sea, flown by air, coordinated from India</h2>
-              </div>
-              <p>Planned alongside production, not after it</p>
+            <div className="section-head">
+              <h2 id="freight-title">Shipped by sea, flown by air</h2>
             </div>
-            <figure className="video-band" data-fill>
-              <BandVideo />
-              <Veil />
-              <figcaption><span className="band-line">Sea FCL/LCL &amp; Air Freight</span></figcaption>
-            </figure>
             <div className="freight-grid">
               {FREIGHT.map(([img, alt, t, d, bl]) => (
                 <article className="freight-card" key={t}>
@@ -193,10 +157,7 @@ export default function Home() {
         <section className="section why" id="why" aria-labelledby="why-title">
           <div className="container why-grid">
             <div className="section-head">
-              <span className="pill-label">Why Sitarahub</span>
               <h2 id="why-title">A sourcing partner accountable for the outcome</h2>
-              <p>Built on clear process and category-specific references</p>
-              <a className="link-arrow" href="#rfq">Email our sourcing desk<Icon name="arrow-right" /></a>
             </div>
             <ul className="why-list">
               {WHY.map(([i, t, d]) => (

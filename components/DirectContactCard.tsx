@@ -30,53 +30,45 @@ export default function DirectContactCard({ industry }: { industry?: Industry })
     }
   }
 
+  const [user, domain] = SITE.email.split("@");
+
   return (
     <div className="contact-card">
-      <div className="contact-card-head">
-        <span className="contact-eyebrow">Direct sourcing desk</span>
-        <span className="contact-status">
-          <span className="dot" aria-hidden="true" />
-          Mon–Sat · India
-        </span>
-      </div>
-
-      <div className="contact-card-body">
-        <p className="contact-label">Write directly to our team</p>
-        <a className="contact-email" href={mailtoHref}>
-          {SITE.email}
-        </a>
-        <p className="contact-note">
-          {industry
-            ? `Pre-addressed for ${industry.name.toLowerCase()}. Attach tech packs or reference photos directly.`
-            : "Attach tech packs, drawings, or reference photos directly."}
-        </p>
-
-        <div className="contact-actions">
-          <a className="btn btn-primary" href={mailtoHref}>
-            <Icon name="mail" />
-            Send an email
-            <Icon name="arrow-right" />
-          </a>
-          <button
-            type="button"
-            className="btn btn-outline"
-            onClick={handleCopy}
-            aria-live="polite"
-          >
-            <Icon name={copied ? "check" : "clipboard"} />
-            {copied ? "Copied email" : "Copy address"}
-          </button>
+      <div className="contact-person">
+        <span className="contact-avatar" aria-hidden="true">VK</span>
+        <div>
+          <p className="contact-name">{SITE.contact_name}</p>
+          <p className="contact-role">Sourcing desk · Mon–Sat, India</p>
         </div>
       </div>
 
-      <div className="contact-card-foot">
-        <span className="contact-foot-label">Helpful to include</span>
-        <ul className="contact-checklist">
-          <li><Icon name="check" />Product &amp; spec</li>
-          <li><Icon name="check" />Quantity</li>
-          <li><Icon name="check" />Destination port</li>
-        </ul>
-      </div>
+      <dl className="contact-rows">
+        <div className="contact-row">
+          <dt><Icon name="mail" /><span className="visually-hidden">Email</span></dt>
+          <dd>
+            <a href={mailtoHref}>{user}@<wbr />{domain}</a>
+            <button type="button" className="contact-copy" onClick={handleCopy} aria-label={copied ? "Email address copied" : "Copy email address"} title={copied ? "Copied" : "Copy"}>
+              <Icon name={copied ? "check" : "clipboard"} />
+            </button>
+          </dd>
+        </div>
+        <div className="contact-row">
+          <dt><Icon name="phone" /><span className="visually-hidden">Phone</span></dt>
+          <dd><a href={`tel:${SITE.phone}`}>{SITE.phone_display}</a></dd>
+        </div>
+      </dl>
+
+      <p className="contact-note">
+        {industry
+          ? `Include the ${industry.name.toLowerCase()} product, quantity and destination port. Tech packs and photos help.`
+          : "Include the product, quantity and destination port. Tech packs and photos help."}
+      </p>
+
+      <a className="btn btn-primary contact-send" href={mailtoHref}>
+        Send an email
+        <Icon name="arrow-right" />
+      </a>
+      <span className="visually-hidden" aria-live="polite">{copied ? "Email address copied" : ""}</span>
     </div>
   );
 }

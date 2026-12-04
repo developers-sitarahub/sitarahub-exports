@@ -21,9 +21,12 @@ export default function Footer({ rfq = true }: { rfq?: boolean }) {
         <div className="container footer-grid">
           <div>
             <Brand />
-            <p className="footer-tag">Source from India, manufacture with confidence, deliver worldwide</p>
+            <p className="footer-meta">{SITE.contact_name}</p>
             <p className="footer-meta">
               <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            </p>
+            <p className="footer-meta">
+              <a href={`tel:${SITE.phone}`}>{SITE.phone_display}</a>
             </p>
           </div>
           <div className="footer-col">
@@ -40,7 +43,7 @@ export default function Footer({ rfq = true }: { rfq?: boolean }) {
               <li><Link href="/#services">Services</Link></li>
               <li><Link href="/#process">How we work</Link></li>
               <li><Link href="/#why">Why work with us</Link></li>
-              <li><a href={rfqHref}>Contact our desk</a></li>
+              <li><a href={rfqHref}>Contact us</a></li>
             </ul>
           </div>
         </div>

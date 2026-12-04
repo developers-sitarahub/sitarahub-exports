@@ -72,7 +72,7 @@ export default function Header({ home = false, rfq = true }: { home?: boolean; r
           <ul className="nav-list">{nav}</ul>
         </nav>
         <a className="btn btn-primary btn-sm header-cta" href={rfqHref}>
-          Request a quote
+          Contact us
           <Icon name="arrow-right" />
         </a>
         <button
@@ -90,7 +90,7 @@ export default function Header({ home = false, rfq = true }: { home?: boolean; r
       <div className={`mobile-nav${open ? " is-open" : ""}`} id="mobile-nav">
         <ul>{nav}</ul>
         <a className="btn btn-primary btn-block" href={rfqHref} onClick={() => setOpen(false)}>
-          Submit your requirement
+          Contact us
         </a>
       </div>
     </header>

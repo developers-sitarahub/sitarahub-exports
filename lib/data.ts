@@ -10,6 +10,9 @@ export const SITE = {
   "name": "Sitarahub Exports",
   "domain": "https://sitarahubexports.com",
   "email": "contact@sitarahubexports.com",
+  "contact_name": "Vikas Kamat",
+  "phone": "+919820531096",
+  "phone_display": "+91 98205 31096",
   "legal_entity": "Sitarahub Exports"
 } as const;
 

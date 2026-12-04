@@ -5,7 +5,7 @@ import ScrollFill from "@/components/ScrollFill";
 import { SITE } from "@/lib/data";
 import "./globals.css";
 
-const geist = Geist({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700"], variable: "--font-geist" });
+const geist = Geist({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-geist" });
 const geistMono = Geist_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-geist-mono" });
 
 export const metadata: Metadata = {
