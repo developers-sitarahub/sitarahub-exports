@@ -74,7 +74,7 @@ export default async function IndustryPage({ params }: Props) {
           <div className="container">
             <div className="section-head">
               <h2 id="fam-title">What we source in {lower}</h2>
-              <p>Don&apos;t see your product? Choose “Other / not listed” in the form and describe it</p>
+              <p>Don&apos;t see your product? Mention it in your email and we will confirm capability.</p>
             </div>
             <ul className="chip-list">{i.families.map((f) => <li className="chip" key={f}>{f}</li>)}</ul>
             {i.compliance && (

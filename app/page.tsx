@@ -5,46 +5,46 @@ import { Icon } from "@/components/Icon";
 import OrderRecord from "@/components/OrderRecord";
 import RfqSection from "@/components/RfqSection";
 import { ConsultLink } from "@/components/RfqEvents";
-import { BandVideo, VideoButton } from "@/components/Video";
+import { BandVideo } from "@/components/Video";
 import { photo, srcset } from "@/lib/media";
 
 const Veil = () => <span className="fill-veil" aria-hidden="true" />;
 
 const SERVICES = [
-  ["ship", "Merchant exports", "One commercial point of contact for procurement and export. You buy from us, we manage the supply side.",
+  ["ship", "Merchant exports", "One commercial point of contact for procurement and export.",
     ["Single contract and invoice", "Consolidated multi-supplier orders", "Export documentation coordinated"]],
-  ["factory", "Contract manufacturing", "We connect your specifications to suitable production partners and follow the order through to shipment.",
+  ["factory", "Contract manufacturing", "Specifications matched to vetted production partners through shipment.",
     ["Private label and OEM", "Sampling and approvals", "Production milestone tracking"]],
-  ["globe", "Global sourcing", "Identifying suppliers, coordinating samples and quotations, and checking quality before you commit.",
+  ["globe", "Global sourcing", "Supplier shortlisting, samples, comparable quotes and pre-shipment QC.",
     ["Supplier shortlisting", "Comparable quotations", "Pre-shipment inspection"]],
-  ["building", "India buying office", "A standing team in India that manages your recurring sourcing requirements on your behalf.",
+  ["building", "India buying office", "A standing team in India managing your recurring sourcing needs.",
     ["Ongoing supplier management", "Repeat-order coordination", "Regular reporting"]],
 ] as const;
 
 const STEPS = [
-  ["Requirement", "You share the product, volume, destination and any tech pack or drawings"],
-  ["Feasibility", "We check the brief with suitable partners and confirm what's possible"],
-  ["Quote", "One quotation with price, Incoterm, lead time and payment terms"],
-  ["Production", "Samples approved, then bulk production tracked against milestones"],
-  ["Quality control", "Inspection against your approved sample and checklist"],
-  ["Delivery", "Export documents prepared, goods leave by sea or air"],
+  ["Requirement", "Share product, volume, destination and tech pack"],
+  ["Feasibility", "Capability confirmed with vetted partners"],
+  ["Quote", "Consolidated price, Incoterm and lead time"],
+  ["Production", "Samples approved, bulk tracked to milestone"],
+  ["Quality control", "Inspected against your approved sample"],
+  ["Delivery", "Export paperwork cleared, shipped by sea or air"],
 ] as const;
 
 const FREIGHT = [
   ["sea", "A loaded container ship under way, seen from above", "Sea freight",
-    "Full-container (FCL) and shared-container (LCL) shipments from Indian ports, the usual route for production orders and repeat programmes.",
-    ["Container loading planned and photographed", "Invoice, packing list and certificate of origin coordinated", "Handover to your forwarder, or one we arrange"]],
+    "FCL and LCL shipments from Indian ports for production orders.",
+    ["Container loading planned and photographed", "Invoice, packing list and certificate of origin", "Handover to your forwarder or ours"]],
   ["air", "An aircraft on approach through haze", "Air freight",
-    "For samples, urgent replenishment and high-value, low-volume goods where speed matters more than freight cost.",
-    ["Pre-production and shipment samples dispatched", "Urgent top-ups when sea is too slow", "Airway bill and export paperwork coordinated"]],
+    "For samples, urgent replenishment and high-value goods.",
+    ["Pre-production and shipment samples dispatched", "Fast replenishment when sea is too slow", "Airway bill and export paperwork coordinated"]],
 ] as const;
 
 const WHY = [
-  ["user-check", "One accountable point of contact", "A named owner for every RFQ, from first reply through to shipment."],
-  ["layers", "Sixteen industries, one relationship", "Consumer and industrial categories under one sourcing partner, so you don't manage a dozen suppliers."],
-  ["clipboard", "Quality checked before it ships", "Inspections planned against your approved sample, not a generic checklist."],
-  ["shield", "Honest feasibility", "If a requirement isn't a fit, technically, commercially or legally, we say so early."],
-  ["lock", "Confidential specifications", "Tech packs, drawings and pricing stay private and are only shared with partners you approve."],
+  ["user-check", "One accountable owner", "A named owner for every enquiry, from first reply to shipment."],
+  ["layers", "Sixteen industries, one desk", "Consumer and industrial categories under one sourcing partner."],
+  ["clipboard", "Quality checked before shipment", "Inspections planned against your approved sample."],
+  ["shield", "Honest feasibility", "If a requirement isn't a fit, we say so early."],
+  ["lock", "Confidential specifications", "Tech packs and pricing are shared only with approved partners."],
 ] as const;
 
 export default function Home() {
@@ -61,10 +61,6 @@ export default function Home() {
             </div>
             <div className="container hero-inner">
               <div className="hero-copy">
-                <div className="hero-kicker">
-                  <VideoButton />
-                  <span>Merchant exporter<br />Sourcing and contract manufacturing<br />from India</span>
-                </div>
                 <h1 className="hero-title" id="hero-title">Source from India, deliver worldwide</h1>
                 <div className="hero-actions">
                   <a className="btn btn-primary" href="#rfq">Submit your requirement<Icon name="arrow-right" /></a>
@@ -72,7 +68,7 @@ export default function Home() {
                 </div>
               </div>
               <div className="hero-foot">
-                <p className="hero-lede">Manufacture with confidence, with one accountable team from your specification to the port of delivery</p>
+                <p className="hero-lede">One accountable team from specification to port</p>
                 <div className="stat-card">
                   <div><span className="stat-num">16</span><span className="stat-label">Industries sourced from one desk</span></div>
                 </div>
@@ -81,43 +77,42 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section commit" aria-labelledby="commit-title">
-          <div className="container commit-grid">
-            <figure className="commit-card" data-fill>
-              <img src={photo("inlet", 800)} srcSet={srcset("inlet", [480, 800, 1200])} width={1200} height={900}
-                sizes="(min-width: 960px) 25vw, 50vw" alt="A cargo ship leaving a misty inlet" loading="lazy" />
-              <Veil />
-            </figure>
-            <div className="commit-copy">
-              <span className="pill-label">Our commitment</span>
-              <h2 id="commit-title">Backing overseas buyers with one team in India</h2>
-              <p>Not a marketplace and not a retail store. A sourcing partner that takes commercial responsibility for your order, from the first sample to the shipping documents.</p>
-              <a className="btn btn-outline" href="#industries">Explore industries<Icon name="arrow-right" /></a>
+        <section className="commit" aria-labelledby="commit-title">
+          <div className="commit-media" data-fill>
+            <img src={photo("port", 1200)} srcSet={srcset("port", [800, 1200])} width={1200} height={900}
+              sizes="100vw" alt="A container ship being loaded under gantry cranes" loading="lazy" />
+            <Veil />
+          </div>
+          <div className="container commit-inner">
+            <div className="commit-corner">
+              <span className="pill-label pill-label--light">Our commitment</span>
+              <h2 id="commit-title">One accountable team in India</h2>
+              <p>Sample to shipment, under one roof.</p>
+              <a className="btn btn-light" href="#industries">Explore industries<Icon name="arrow-right" /></a>
             </div>
-            <figure className="commit-card" data-fill>
-              <img src={photo("port", 800)} srcSet={srcset("port", [480, 800, 1200])} width={1200} height={900}
-                sizes="(min-width: 960px) 25vw, 50vw" alt="A container ship being loaded under gantry cranes" loading="lazy" />
-              <Veil />
-            </figure>
           </div>
         </section>
 
         <section className="section directory" id="industries" aria-labelledby="ind-title">
           <div className="container">
             <div className="section-head section-head--split">
-              <h2 id="ind-title">Sixteen industries, sourced from one desk</h2>
-              <p>Each industry has its own page with product families, what buyers usually send, and a quote form preselected for that category.</p>
+              <div>
+                <span className="pill-label">Industries</span>
+                <h2 id="ind-title">Sixteen industries, sourced from one desk</h2>
+              </div>
+              <p>Product families and direct enquiry guides by category</p>
             </div>
             <Directory />
-            <p className="dir-note">Categories are enquiry-led: we confirm supplier capability and compliance for each requirement before quoting. Controlled or restricted goods are not handled through this website.</p>
+            <p className="dir-note">Enquiry-led sourcing. Controlled or restricted goods are not handled.</p>
           </div>
         </section>
 
         <section className="section services" id="services" aria-labelledby="svc-title">
           <div className="container">
             <div className="section-head">
+              <span className="pill-label">Services</span>
               <h2 id="svc-title">Four ways to work with us</h2>
-              <p>Not a marketplace and not a retail store. A sourcing partner that takes commercial responsibility for your order.</p>
+              <p>Four engagement models, one point of accountability</p>
             </div>
             <div className="service-grid">
               {SERVICES.map(([ic, t, d, bl]) => (
@@ -135,8 +130,9 @@ export default function Home() {
         <section className="section process" id="process" aria-labelledby="proc-title">
           <div className="container">
             <div className="section-head">
+              <span className="pill-label">Process</span>
               <h2 id="proc-title">From requirement to delivery in six stages</h2>
-              <p>You always know which stage your order is in, who owns it and what happens next.</p>
+              <p>Clear ownership and milestone visibility at every stage</p>
             </div>
             <ol className="steps">
               {STEPS.map(([t, d], n) => (
@@ -150,7 +146,7 @@ export default function Home() {
             </ol>
             <figure className="process-record">
               <OrderRecord />
-              <figcaption>Illustrative order record: how an order looks while it moves</figcaption>
+              <figcaption>Sample order manifest</figcaption>
             </figure>
           </div>
         </section>
@@ -158,13 +154,16 @@ export default function Home() {
         <section className="section freight" id="freight" aria-labelledby="freight-title">
           <div className="container">
             <div className="section-head section-head--split">
-              <h2 id="freight-title">Shipped by sea, flown by air, coordinated from India</h2>
-              <p>Whether it&apos;s a full container of furniture or a courier box of approved samples, the shipment is planned with the order, not after it.</p>
+              <div>
+                <span className="pill-label">Logistics</span>
+                <h2 id="freight-title">Shipped by sea, flown by air, coordinated from India</h2>
+              </div>
+              <p>Planned alongside production, not after it</p>
             </div>
             <figure className="video-band" data-fill>
               <BandVideo />
               <Veil />
-              <figcaption><span className="band-line">Full containers by sea, samples by air, one plan for both</span></figcaption>
+              <figcaption><span className="band-line">Sea FCL/LCL &amp; Air Freight</span></figcaption>
             </figure>
             <div className="freight-grid">
               {FREIGHT.map(([img, alt, t, d, bl]) => (
@@ -194,9 +193,10 @@ export default function Home() {
         <section className="section why" id="why" aria-labelledby="why-title">
           <div className="container why-grid">
             <div className="section-head">
+              <span className="pill-label">Why Sitarahub</span>
               <h2 id="why-title">A sourcing partner accountable for the outcome</h2>
-              <p>We&apos;d rather earn trust with clear process than with claims. Ask us for references relevant to your category.</p>
-              <a className="link-arrow" href="#rfq">Start with your requirement<Icon name="arrow-right" /></a>
+              <p>Built on clear process and category-specific references</p>
+              <a className="link-arrow" href="#rfq">Email our sourcing desk<Icon name="arrow-right" /></a>
             </div>
             <ul className="why-list">
               {WHY.map(([i, t, d]) => (

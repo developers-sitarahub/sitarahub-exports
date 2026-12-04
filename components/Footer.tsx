@@ -22,7 +22,6 @@ export default function Footer({ rfq = true }: { rfq?: boolean }) {
           <div>
             <Brand />
             <p className="footer-tag">Source from India, manufacture with confidence, deliver worldwide</p>
-            <p className="footer-meta">Merchant exporter, sourcing partner and contract manufacturing facilitator</p>
             <p className="footer-meta">
               <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
             </p>
@@ -41,7 +40,7 @@ export default function Footer({ rfq = true }: { rfq?: boolean }) {
               <li><Link href="/#services">Services</Link></li>
               <li><Link href="/#process">How we work</Link></li>
               <li><Link href="/#why">Why work with us</Link></li>
-              <li><a href={rfqHref}>Submit a requirement</a></li>
+              <li><a href={rfqHref}>Contact our desk</a></li>
             </ul>
           </div>
         </div>
