@@ -5,7 +5,6 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { Icon } from "@/components/Icon";
 import RfqSection from "@/components/RfqSection";
-import { PANEL_ROUTE } from "@/lib/art";
 import { DEFAULT_SERVICES, GROUP_LABELS, INDUSTRIES, getIndustry } from "@/lib/data";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -52,7 +51,7 @@ export default async function IndustryPage({ params }: Props) {
             </nav>
             <div className="ind-hero-grid">
               <div>
-                <p className="kicker"><span className="row-num">{String(i.id).padStart(2, "0")}</span>{GROUP_LABELS[i.group]}</p>
+                <p className="kicker">{GROUP_LABELS[i.group]}</p>
                 <h1>{i.title}</h1>
                 <p className="hero-lede">{i.lede}</p>
                 <div className="hero-actions">
@@ -61,7 +60,6 @@ export default async function IndustryPage({ params }: Props) {
                 </div>
               </div>
               <aside className="ind-panel" aria-label="Who we source for">
-                <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: PANEL_ROUTE }} />
                 <span className="ind-icon" aria-hidden="true"><Icon name={i.icon} /></span>
                 <h2>Typical buyers</h2>
                 <ul>{i.buyers.map((b) => <li key={b}><Icon name="check" /><span>{b}</span></li>)}</ul>
@@ -96,7 +94,7 @@ export default async function IndustryPage({ params }: Props) {
               <h2>What to send us</h2>
               <p>The more of this you include, the faster we can confirm feasibility and price.</p>
               <ul className="tick-list">
-                {i.brief.map(([t, d]) => <li key={t}><Icon name="check-circle" /><div>{t}<span>{noStop(d)}</span></div></li>)}
+                {i.brief.map(([t, d]) => <li key={t}><Icon name="check" /><div>{t}<span>{noStop(d)}</span></div></li>)}
               </ul>
             </div>
           </div>
@@ -114,7 +112,7 @@ export default async function IndustryPage({ params }: Props) {
                 </Link>
               ))}
             </div>
-            <p style={{ marginTop: "2rem" }}>
+            <p className="related-more">
               <Link className="link-arrow" href="/#industries">View all 16 industries<Icon name="arrow-right" /></Link>
             </p>
           </div>

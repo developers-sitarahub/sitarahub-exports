@@ -11,7 +11,7 @@ const geistMono = Geist_Mono({ subsets: ["latin"], weight: ["400", "500"], varia
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.domain),
   title: {
-    default: "Sitarahub Exports — Source from India, manufacture with confidence",
+    default: "Sitarahub Exports | Source from India, deliver worldwide",
     template: "%s | Sitarahub Exports",
   },
   description:

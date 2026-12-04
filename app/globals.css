@@ -245,7 +245,6 @@ html.no-js .fill-veil { display: none; }
   .ind-card-tags { display: none; }
       }
 
-.row-num { font-family: var(--font-mono); font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; }
 .other-row { display: grid; grid-template-columns: 20px 1fr 16px; align-items: center; gap: 16px; margin-top: 16px; cursor: pointer; padding: 20px 24px; border: 1px dashed var(--line-2); border-radius: var(--r-card); text-decoration: none; color: inherit; transition: border-color var(--fast) var(--ease), background-color var(--fast) var(--ease); }
 .other-row:hover { border-color: rgba(16, 17, 19, .36); background: var(--surface); }
 .other-row svg { width: 18px; height: 18px; color: var(--text-2); }
@@ -496,7 +495,6 @@ html.no-js .fill-veil { display: none; }
 .ind-hero .hero-lede { margin-top: 24px; max-width: 36rem; font-size: 18px; color: var(--text-2); animation: none; }
 .ind-hero .hero-actions { animation: none; }
 .ind-panel { position: relative; background: var(--raised); color: var(--text); border-radius: var(--r-panel); padding: 32px; overflow: hidden; }
-.ind-panel .panel-route { position: absolute; top: 16px; right: 12px; width: 200px; height: auto; }
 .ind-icon { display: block; margin-bottom: 24px; color: var(--text); }
 .ind-icon svg { width: 18px; height: 18px; }
 .ind-panel h2 { font-size: 15px; font-weight: 500; color: var(--text-2); }
@@ -515,6 +513,7 @@ html.no-js .fill-veil { display: none; }
 .related-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 .related-link { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); text-decoration: none; color: var(--text); font-weight: 500; transition: border-color var(--fast) var(--ease); }
 .related-link:hover { border-color: rgba(16, 17, 19, .32); color: var(--text); }
+.related-more { margin-top: 32px; }
 .related-link svg { width: 18px; height: 18px; color: var(--text-2); }
 
 /* Legal pages */
@@ -553,3 +552,36 @@ html.no-js .fill-veil { display: none; }
 /* Focus ring stays visible on dark surfaces */
 .site-footer :focus-visible, .video-band :focus-visible, .video-dialog :focus-visible { outline-color: #fff; }
 @media (max-width: 400px) { .contact-row a { font-size: 14px; } }
+
+/* ---------- Scroll motion ----------
+   Content rises a few pixels and fades in as it enters the viewport; the process route draws
+   itself left to right and each stage lights up in order. Driven by scroll position, CSS only.
+   Browsers without scroll timelines, and visitors who prefer reduced motion, see everything at rest. */
+@keyframes rise-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes draw-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes dot-in { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section-head, .directory-top, .commit-corner, .rfq-aside, .contact-card,
+    .ind-card, .service, .step, .freight-card, .why-item, .inco, .other-row, .panel, .related-link {
+      animation: rise-in linear both; animation-timeline: view(); animation-range: entry 0% entry 35%;
+    }
+    /* Neighbours in a row start a little later than the one on their left */
+    .ind-card:nth-child(4n + 2), .service:nth-child(2), .step:nth-child(2), .freight-card:nth-child(2), .panel:nth-child(2) { animation-range: entry 5% entry 40%; }
+    .ind-card:nth-child(4n + 3), .service:nth-child(3), .step:nth-child(3) { animation-range: entry 10% entry 45%; }
+    .ind-card:nth-child(4n + 4), .service:nth-child(4), .step:nth-child(4) { animation-range: entry 15% entry 50%; }
+    .step:nth-child(5) { animation-range: entry 20% entry 55%; }
+    .step:nth-child(6) { animation-range: entry 25% entry 60%; }
+
+    /* Process: the dashed route draws across as the stages scroll in */
+    .steps { view-timeline-name: --steps; }
+    .steps::before { transform-origin: left center; animation: draw-x linear both; animation-timeline: --steps; animation-range: entry 10% cover 40%; }
+    .step-dot { animation: dot-in linear both; animation-timeline: --steps; }
+    .step:nth-child(1) .step-dot { animation-range: entry 10% entry 30%; }
+    .step:nth-child(2) .step-dot { animation-range: entry 20% entry 40%; }
+    .step:nth-child(3) .step-dot { animation-range: entry 30% entry 50%; }
+    .step:nth-child(4) .step-dot { animation-range: entry 40% entry 60%; }
+    .step:nth-child(5) .step-dot { animation-range: entry 50% entry 70%; }
+    .step:nth-child(6) .step-dot { animation-range: entry 60% entry 80%; }
+  }
+}

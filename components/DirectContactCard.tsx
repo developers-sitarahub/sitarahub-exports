@@ -8,8 +8,8 @@ export default function DirectContactCard({ industry }: { industry?: Industry })
   const [copied, setCopied] = useState(false);
 
   const subject = industry
-    ? `Sourcing enquiry — ${industry.name}`
-    : "Sourcing enquiry — Sitarahub Exports";
+    ? `Sourcing enquiry: ${industry.name}`
+    : "Sourcing enquiry";
 
   const body = [
     industry ? `Category: ${industry.name}` : "Category / Product:",

@@ -14,7 +14,7 @@ const LINKS = [
 
 export function Brand() {
   return (
-    <Link className="brand" href="/" aria-label="Sitarahub Exports — home">
+    <Link className="brand" href="/" aria-label="Sitarahub Exports home">
       <BrandMark />
       <span className="brand-name">
         Sitarahub <span>Exports</span>

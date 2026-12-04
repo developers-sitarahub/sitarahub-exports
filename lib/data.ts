@@ -58,7 +58,7 @@ export const INDUSTRIES: Industry[] = [
     "lead": true,
     "card": "Shirts, T-shirts, denim, ethnicwear, uniforms, fabrics",
     "title": "Apparel sourcing and contract manufacturing in India",
-    "lede": "Private-label garments, uniforms and fabrics made to your tech pack — with sampling, factory selection, production follow-up and pre-shipment QC handled by one accountable team.",
+    "lede": "Private-label garments, uniforms and fabrics made to your tech pack. One team handles sampling, factory selection, production follow-up and pre-shipment QC.",
     "families": [
       "Shirts",
       "T-shirts & knitwear",
@@ -130,7 +130,7 @@ export const INDUSTRIES: Industry[] = [
     "lead": false,
     "card": "Bags, belts, footwear, imitation jewellery, scarves",
     "title": "Fashion accessories sourced and manufactured in India",
-    "lede": "Leather and textile bags, belts, footwear, scarves and costume jewellery for retail ranges — from material development to packed, labelled cartons.",
+    "lede": "Leather and textile bags, belts, footwear, scarves and costume jewellery for retail ranges, from material development to packed, labelled cartons.",
     "families": [
       "Bags & small leather goods",
       "Belts",
@@ -178,7 +178,7 @@ export const INDUSTRIES: Industry[] = [
     "lead": false,
     "card": "Wood & metal furniture, office, hotel furnishings, mattresses",
     "title": "Furniture and interior products sourced from India",
-    "lede": "Solid-wood, metal and upholstered furniture for retail, office and hospitality projects — coordinated from material selection and finish samples through export packing.",
+    "lede": "Solid-wood, metal and upholstered furniture for retail, office and hospitality projects, coordinated from material selection and finish samples through export packing.",
     "families": [
       "Wooden furniture",
       "Metal furniture",
@@ -231,7 +231,7 @@ export const INDUSTRIES: Industry[] = [
     "lead": false,
     "card": "Kitchenware, décor, candles, handicrafts, bamboo & wood",
     "title": "Home, kitchen and handcrafted lifestyle products from India",
-    "lede": "Kitchenware, utensils, décor, candles and artisan handicrafts in bamboo, wood and metal — sourced for consistent quality across seasonal and core ranges.",
+    "lede": "Kitchenware, utensils, décor, candles and artisan handicrafts in bamboo, wood and metal, sourced for consistent quality across seasonal and core ranges.",
     "families": [
       "Kitchenware & utensils",
       "Home décor",
@@ -279,7 +279,7 @@ export const INDUSTRIES: Industry[] = [
     "lead": false,
     "card": "Spices, rice, pulses, tea, processed foods",
     "title": "Agricultural and food products sourced from India",
-    "lede": "Spices, rice, pulses, tea and processed foods sourced for importers and distributors — subject to food-safety, labelling and destination import requirements.",
+    "lede": "Spices, rice, pulses, tea and processed foods sourced for importers and distributors. Every order follows food-safety, labelling and destination import rules.",
     "families": [
       "Spices",
       "Rice",
@@ -327,7 +327,7 @@ export const INDUSTRIES: Industry[] = [
     "lead": false,
     "card": "Cartons, paper bags, flexible packaging, labels",
     "title": "Packaging and paper products manufactured in India",
-    "lede": "Corrugated cartons, paper bags, flexible packaging, labels and industrial packaging — printed and converted to your dielines and brand standards.",
+    "lede": "Corrugated cartons, paper bags, flexible packaging, labels and industrial packaging, printed and converted to your dielines and brand standards.",
     "families": [
       "Corrugated cartons",
       "Paper bags",
@@ -375,7 +375,7 @@ export const INDUSTRIES: Industry[] = [
     "lead": false,
     "card": "Sportswear, sporting goods, toys, educational products",
     "title": "Sports goods, toys and educational products from India",
-    "lede": "Sportswear, sporting equipment, toys and learning products for specialist retailers and distributors — every toy enquiry includes a product-safety review.",
+    "lede": "Sportswear, sporting equipment, toys and learning products for specialist retailers and distributors. Every toy enquiry includes a product-safety review.",
     "families": [
       "Sportswear",
       "Sporting goods",
@@ -422,7 +422,7 @@ export const INDUSTRIES: Industry[] = [
     "lead": false,
     "card": "Cosmetics, soaps, grooming accessories",
     "title": "Beauty and personal care products sourced in India",
-    "lede": "Soaps, cosmetics and grooming accessories for distributors and private-label brands — formulations and labelling are reviewed against your market's regulations.",
+    "lede": "Soaps, cosmetics and grooming accessories for distributors and private-label brands. Formulations and labelling are checked against your market's regulations.",
     "families": [
       "Soaps",
       "Cosmetics",
@@ -469,7 +469,7 @@ export const INDUSTRIES: Industry[] = [
     "lead": false,
     "card": "Fasteners, hand tools, fittings, tiles, sanitaryware, pipes",
     "title": "Hardware and building materials sourced from India",
-    "lede": "Fasteners, hand tools, fittings, tiles, sanitaryware and pipes for distributors and contractors — matched to the standards, grades and finishes your market specifies.",
+    "lede": "Fasteners, hand tools, fittings, tiles, sanitaryware and pipes for distributors and contractors, matched to the standards, grades and finishes your market specifies.",
     "families": [
       "Fasteners",
       "Hand tools",
@@ -522,7 +522,7 @@ export const INDUSTRIES: Industry[] = [
     "lead": false,
     "card": "Castings, forgings, machined parts, sheet metal, fabrication",
     "title": "Engineering components manufactured to drawing in India",
-    "lede": "Castings, forgings, precision-machined parts, sheet metal and fabrication built to your drawings — with material certificates and inspection reports coordinated for each lot.",
+    "lede": "Castings, forgings, precision-machined parts, sheet metal and fabrication built to your drawings, with material certificates and inspection reports for each lot.",
     "families": [
       "Castings",
       "Forgings",
@@ -570,7 +570,7 @@ export const INDUSTRIES: Industry[] = [
     "lead": false,
     "card": "Lighting, cables, switches, panels, consumer electronics",
     "title": "Electrical and electronic products sourced from India",
-    "lede": "Lighting, cables, switchgear, electrical panels and consumer electronics for importers and OEMs — specified against the certifications your destination market requires.",
+    "lede": "Lighting, cables, switchgear, electrical panels and consumer electronics for importers and OEMs, specified against the certifications your destination market requires.",
     "families": [
       "Lighting",
       "Cables & wires",
@@ -618,7 +618,7 @@ export const INDUSTRIES: Industry[] = [
     "lead": false,
     "card": "Packaging machinery, pumps, motors, production equipment",
     "title": "Industrial machinery and equipment sourced from India",
-    "lede": "Packaging machines, pumps, motors and production equipment for factories and engineering buyers — with specification review, factory acceptance testing and documentation coordinated.",
+    "lede": "Packaging machines, pumps, motors and production equipment for factories and engineering buyers, with specification review, factory acceptance testing and documentation.",
     "families": [
       "Packaging machinery",
       "Pumps",
@@ -665,7 +665,7 @@ export const INDUSTRIES: Industry[] = [
     "lead": false,
     "card": "Cold room panels, refrigeration units, insulated doors",
     "title": "Refrigeration and cold-chain equipment from India",
-    "lede": "Cold room panels, refrigeration units, insulated doors and temperature monitoring for storage operators and food-logistics projects — specified to your temperature range and capacity.",
+    "lede": "Cold room panels, refrigeration units, insulated doors and temperature monitoring for storage operators and food-logistics projects, specified to your temperature range and capacity.",
     "families": [
       "Cold room panels",
       "Refrigeration units",
@@ -712,7 +712,7 @@ export const INDUSTRIES: Industry[] = [
     "lead": false,
     "card": "Non-restricted spare parts, rubber components, accessories",
     "title": "Automotive spare parts and accessories from India",
-    "lede": "Non-restricted aftermarket spare parts, rubber components and vehicle accessories for distributors and OEMs — matched by part number, drawing or sample.",
+    "lede": "Non-restricted aftermarket spare parts, rubber components and vehicle accessories for distributors and OEMs, matched by part number, drawing or sample.",
     "families": [
       "Aftermarket spare parts",
       "Rubber components",
@@ -758,7 +758,7 @@ export const INDUSTRIES: Industry[] = [
     "lead": false,
     "card": "Eligible industrial materials, polymers, coatings",
     "title": "Industrial materials, polymers and coatings from India",
-    "lede": "Eligible industrial materials, polymers and coatings for procurement teams — every enquiry passes a safety, classification and trade-eligibility review before quotation.",
+    "lede": "Eligible industrial materials, polymers and coatings for procurement teams. Every enquiry passes a safety, classification and trade-eligibility review before quotation.",
     "families": [
       "Industrial materials",
       "Polymers",
@@ -804,7 +804,7 @@ export const INDUSTRIES: Industry[] = [
     "lead": false,
     "card": "Eligible medical consumables, hospital furniture, lab supplies",
     "title": "Healthcare and institutional supplies sourced from India",
-    "lede": "Eligible medical consumables, hospital furniture and laboratory supplies for institutional distributors — subject to regulatory review for each destination market.",
+    "lede": "Eligible medical consumables, hospital furniture and laboratory supplies for institutional distributors. Each destination market gets its own regulatory review.",
     "families": [
       "Medical consumables",
       "Hospital furniture",
