@@ -14,7 +14,7 @@ export default function Footer({ rfq = true }: { rfq?: boolean }) {
         <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: FOOTER_HORIZON }} />
         <div className="container footer-main">
           <div className="footer-contact">
-            <Brand />
+            <Brand light />
             <p>
               <span>{SITE.contact_name}</span>
               <a href={`mailto:${SITE.email}`}>{SITE.email}</a>

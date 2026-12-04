@@ -440,7 +440,7 @@ export default function RfqForm({ industry }: { industry?: Industry }) {
                   <input type="checkbox" name="privacy_ack" required aria-describedby="rfq-privacy-err" aria-invalid={inv("privacy_ack")}
                     checked={v.privacy_ack} onChange={(e) => set("privacy_ack", e.target.checked)} />
                   <span>
-                    I have read the <Link href="/privacy/" target="_blank" rel="noopener">privacy notice</Link> and agree that Sitarahub Exports may process this enquiry and contact me about it.<Req />
+                    I have read the <Link href="/privacy/" target="_blank" rel="noopener">privacy notice</Link> and agree that SitaraHub Exports may process this enquiry and contact me about it.<Req />
                   </span>
                 </label>
                 <div className={fieldCls("privacy_ack")} style={{ marginTop: "-.5rem", paddingLeft: 36 }}>

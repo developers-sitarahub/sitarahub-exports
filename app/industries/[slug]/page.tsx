@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: i.title,
     description: i.lede,
     alternates: { canonical: `/industries/${i.slug}/` },
-    openGraph: { title: `${i.title} | Sitarahub Exports`, description: i.lede, url: `/industries/${i.slug}/` },
+    openGraph: { title: `${i.title} | SitaraHub Exports`, description: i.lede, url: `/industries/${i.slug}/` },
   };
 }
 

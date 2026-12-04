@@ -3,14 +3,14 @@ import LegalPage from "@/components/LegalPage";
 
 export const metadata: Metadata = {
   title: "Terms of use",
-  description: "Terms of use for Sitarahub Exports.",
+  description: "Terms of use for SitaraHub Exports.",
   alternates: { canonical: "/terms/" },
 };
 
 export default function Terms() {
   return (
     <LegalPage title="Terms of use">
-      <p>These terms govern use of the Sitarahub Exports website.</p>
+      <p>These terms govern use of the SitaraHub Exports website.</p>
       <h2>Information on this site</h2>
       <p>Industry pages describe categories we can enquire about on your behalf. They are not offers to sell and do not represent existing manufacturing capacity. Availability, pricing and lead times are confirmed only in a written quotation.</p>
       <h2>Enquiries</h2>

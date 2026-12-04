@@ -1,4 +1,4 @@
-// Content for Sitarahub Exports. Edit here: cards, pages and RFQ options update together.
+// Content for SitaraHub Exports. Edit here: cards, pages and RFQ options update together.
 export type Group = "consumer" | "industrial";
 export type Industry = {
   id: number; slug: string; name: string; group: Group; icon: string; lead: boolean;
@@ -7,13 +7,13 @@ export type Industry = {
 };
 
 export const SITE = {
-  "name": "Sitarahub Exports",
+  "name": "SitaraHub Exports",
   "domain": "https://sitarahubexports.com",
   "email": "contact@sitarahubexports.com",
   "contact_name": "Vikas Kamat",
   "phone": "+919820531096",
   "phone_display": "+91 98205 31096",
-  "legal_entity": "Sitarahub Exports"
+  "legal_entity": "SitaraHub Exports"
 } as const;
 
 export const DEFAULT_SERVICES: [string, string][] = [

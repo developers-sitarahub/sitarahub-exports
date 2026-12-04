@@ -4,14 +4,14 @@ import { SITE } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Privacy notice",
-  description: "Privacy notice for Sitarahub Exports.",
+  description: "Privacy notice for SitaraHub Exports.",
   alternates: { canonical: "/privacy/" },
 };
 
 export default function Privacy() {
   return (
     <LegalPage title="Privacy notice">
-      <p>This notice explains how Sitarahub Exports handles information submitted through this website.</p>
+      <p>This notice explains how SitaraHub Exports handles information submitted through this website.</p>
       <h2>What we collect</h2>
       <ul>
         <li>Contact details you provide: name, company, country, business email and optional phone/WhatsApp.</li>

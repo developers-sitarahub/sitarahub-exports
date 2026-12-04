@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { BrandMark, Icon } from "./Icon";
+import { Icon } from "./Icon";
 
 const LINKS = [
   ["Industries", "industries"],
@@ -12,13 +12,17 @@ const LINKS = [
   ["Why us", "why"],
 ] as const;
 
-export function Brand() {
+/** The SitaraHub Exports logo. `light` is the white-lettered version for dark backgrounds. */
+export function Brand({ light = false }: { light?: boolean }) {
   return (
-    <Link className="brand" href="/" aria-label="Sitarahub Exports home">
-      <BrandMark />
-      <span className="brand-name">
-        Sitarahub <span>Exports</span>
-      </span>
+    <Link className="brand" href="/" aria-label="SitaraHub Exports home">
+      <img
+        className="brand-logo"
+        src={light ? "/assets/brand/logo-light.png" : "/assets/brand/logo.png"}
+        width={457}
+        height={176}
+        alt="SitaraHub Exports"
+      />
     </Link>
   );
 }
