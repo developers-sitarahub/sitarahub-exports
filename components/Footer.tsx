@@ -1,59 +1,40 @@
 import Link from "next/link";
 import { FOOTER_HORIZON } from "@/lib/art";
-import { INDUSTRIES, SITE } from "@/lib/data";
+import { SITE } from "@/lib/data";
 import { Brand } from "./Header";
 import MobileCta from "./MobileCta";
 
 export default function Footer({ rfq = true }: { rfq?: boolean }) {
   const rfqHref = rfq ? "#rfq" : "/#rfq";
-  const col = (group: "consumer" | "industrial") =>
-    INDUSTRIES.filter((i) => i.group === group).map((i) => (
-      <li key={i.slug}>
-        <Link href={`/industries/${i.slug}/`}>{i.name}</Link>
-      </li>
-    ));
 
   return (
     <>
       <footer className="site-footer">
-        {/* Dusk horizon: water shimmer and ships sailing, pure CSS animation */}
+        {/* Dusk horizon: a ship crossing slowly at sunset, pure CSS */}
         <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: FOOTER_HORIZON }} />
-        <div className="container footer-grid">
-          <div>
+        <div className="container footer-main">
+          <div className="footer-contact">
             <Brand />
-            <p className="footer-meta">{SITE.contact_name}</p>
-            <p className="footer-meta">
+            <p>
+              <span>{SITE.contact_name}</span>
               <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-            </p>
-            <p className="footer-meta">
               <a href={`tel:${SITE.phone}`}>{SITE.phone_display}</a>
             </p>
           </div>
-          <div className="footer-col">
-            <h2>Consumer goods</h2>
-            <ul>{col("consumer")}</ul>
-          </div>
-          <div className="footer-col">
-            <h2>Industrial goods</h2>
-            <ul>{col("industrial")}</ul>
-          </div>
-          <div className="footer-col">
-            <h2>Company</h2>
-            <ul>
+          <nav aria-label="Footer">
+            <ul className="footer-links">
+              <li><Link href="/#industries">Industries</Link></li>
               <li><Link href="/#services">Services</Link></li>
-              <li><Link href="/#process">How we work</Link></li>
-              <li><Link href="/#why">Why work with us</Link></li>
+              <li><Link href="/#process">Process</Link></li>
               <li><a href={rfqHref}>Contact us</a></li>
             </ul>
-          </div>
+          </nav>
         </div>
         <div className="container footer-legal">
-          <p>
-            &copy; {new Date().getFullYear()} {SITE.legal_entity} · Entity details and export registrations listed here once verified
-          </p>
+          <p>&copy; {new Date().getFullYear()} {SITE.legal_entity}</p>
           <ul>
-            <li><Link href="/privacy/">Privacy notice</Link></li>
-            <li><Link href="/terms/">Terms of use</Link></li>
+            <li><Link href="/privacy/">Privacy</Link></li>
+            <li><Link href="/terms/">Terms</Link></li>
           </ul>
         </div>
       </footer>
