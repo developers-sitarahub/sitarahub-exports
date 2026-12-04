@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FOOTER_HORIZON } from "@/lib/art";
+import { FOOTER_HORIZON, FOOTER_STARS } from "@/lib/art";
 import { SITE } from "@/lib/data";
 import { Brand } from "./Header";
 import MobileCta from "./MobileCta";
@@ -12,6 +12,7 @@ export default function Footer({ rfq = true }: { rfq?: boolean }) {
       <footer className="site-footer">
         {/* Dusk horizon: a ship crossing slowly at sunset, pure CSS */}
         <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: FOOTER_HORIZON }} />
+        <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: FOOTER_STARS }} />
         <div className="container footer-main">
           <div className="footer-contact">
             <Brand light />

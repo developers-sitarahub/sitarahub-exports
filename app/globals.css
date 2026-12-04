@@ -424,7 +424,16 @@ html.no-js .fill-veil { display: none; }
 /* Footer horizon: dusk sky, low sun, shimmering water, ships crossing */
 .footer-horizon { --hz: 74px; position: relative; height: 200px; overflow: hidden; background:
   linear-gradient(180deg, #0c0d0f 0%, #18181c 35%, #3a3129 calc(100% - var(--hz) - 30px), #5c4733 calc(100% - var(--hz)), #15161a calc(100% - var(--hz)), #0f1012 100%); }
-.hz-stars i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; }
+/* Stars: three sizes, brightness set per star (--o); a few twinkle slowly (--d delay, --t length) */
+.hz-stars i, .footer-stars i { position: absolute; width: 1px; height: 1px; border-radius: 50%; background: #fff; opacity: var(--o, .5); }
+.hz-stars i.m, .footer-stars i.m { width: 1.5px; height: 1.5px; }
+.hz-stars i.l { width: 2.5px; height: 2.5px; box-shadow: 0 0 6px 1px rgba(255, 255, 255, .45); }
+.hz-stars i.tw, .footer-stars i.tw { animation: twinkle var(--t, 5s) ease-in-out var(--d, 0s) infinite; }
+@keyframes twinkle { 0%, 100% { opacity: var(--o, .5); } 50% { opacity: calc(var(--o, .5) * .25); } }
+.site-footer { position: relative; isolation: isolate; }
+.footer-stars { position: absolute; inset: 200px 0 0; z-index: -1; pointer-events: none; overflow: hidden; }
+@media (max-width: 700px) { .footer-stars { inset-block-start: 156px; } }
+@media (prefers-reduced-motion: reduce) { .hz-stars i.tw, .footer-stars i.tw { animation: none; } }
 .hz-sun { position: absolute; left: 72%; bottom: calc(var(--hz) - 60px); width: 520px; height: 120px; transform: translateX(-50%); border-radius: 50%;
   background: radial-gradient(closest-side, rgba(232, 178, 104, .42), rgba(183, 139, 66, .14) 55%, rgba(183, 139, 66, 0)); }
 .hz-sun::after { content: ""; position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #f3cf93, #d9a25a 70%); clip-path: inset(-60px -60px 50% -60px); }
