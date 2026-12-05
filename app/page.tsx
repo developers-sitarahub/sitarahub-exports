@@ -1,4 +1,8 @@
+import type { Metadata } from "next";
 import Directory from "@/components/Directory";
+import JsonLd from "@/components/JsonLd";
+import { INDUSTRIES } from "@/lib/data";
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, OG_BASE, faqGraph } from "@/lib/seo";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { Icon } from "@/components/Icon";
@@ -43,6 +47,31 @@ const WHY = [
   ["lock", "Confidential specifications", "Tech packs and pricing are shared only with approved partners."],
 ] as const;
 
+// Questions overseas buyers search for. Shown on the page and mirrored as FAQPage structured data.
+const FAQS = [
+  ["What does SitaraHub Exports do?",
+    "SitaraHub Exports is a merchant exporter and sourcing agent based in India. We find vetted manufacturers, coordinate samples and production, inspect goods before shipment and export them to buyers worldwide under one contract and one invoice."],
+  ["Which products can you export from India?",
+    `We source and export across 16 industries: ${INDUSTRIES.map((i) => i.name.toLowerCase()).join(", ")}. Controlled or restricted goods are not handled.`],
+  ["Do you handle private label and OEM manufacturing?",
+    "Yes. We match your specifications and tech pack to vetted production partners in India, coordinate sampling and approvals, and track bulk production to milestones through to shipment."],
+  ["How is quality checked before shipment?",
+    "Every order is inspected against your approved sample before it leaves the factory, and container loading is planned and photographed for sea shipments."],
+  ["Which Incoterms and shipping options do you offer?",
+    "We quote on the Incoterm you prefer: EXW, FCA, FOB, CFR, CIF, DAP or DDP. Production orders ship as FCL or LCL sea freight from Indian ports; samples and urgent replenishment go by air freight."],
+  ["How do I get a quotation for importing from India?",
+    "Email or call our sourcing desk with the product, quantity, destination port and any tech pack or photos. We confirm feasibility with our partners and send one consolidated quotation with price, Incoterm and lead time."],
+  ["Are my specifications and prices kept confidential?",
+    "Yes. Tech packs and pricing are shared only with the production partners you approve."],
+] as const;
+
+export const metadata: Metadata = {
+  title: { absolute: DEFAULT_TITLE },
+  description: DEFAULT_DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: { ...OG_BASE, title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION, url: "/" },
+};
+
 export default function Home() {
   return (
     <>
@@ -58,7 +87,7 @@ export default function Home() {
             <div className="container hero-inner">
               <div className="hero-copy">
                 <h1 className="hero-title" id="hero-title">Source from India, deliver worldwide</h1>
-                <p className="hero-lede">One contract across 16 industries, with a single team from specification to port</p>
+                <p className="hero-lede">Merchant exporter and sourcing agent in India. One contract across 16 industries, from specification to port</p>
                 <div className="hero-actions">
                   <a className="btn btn-primary" href="#rfq">Contact us<Icon name="arrow-right" /></a>
                 </div>
@@ -168,6 +197,23 @@ export default function Home() {
               ))}
             </ul>
           </div>
+        </section>
+
+        <section className="section faq" id="faq" aria-labelledby="faq-title">
+          <div className="container faq-grid">
+            <div className="section-head">
+              <h2 id="faq-title">Exporting from India: buyer questions</h2>
+            </div>
+            <div className="faq-list">
+              {FAQS.map(([q, a]) => (
+                <details className="faq-item" key={q}>
+                  <summary><h3>{q}</h3><Icon name="plus" /></summary>
+                  <p>{a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+          <JsonLd data={faqGraph(FAQS)} />
         </section>
 
         <RfqSection />

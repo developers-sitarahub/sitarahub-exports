@@ -5,7 +5,9 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { Icon } from "@/components/Icon";
 import RfqSection from "@/components/RfqSection";
+import JsonLd from "@/components/JsonLd";
 import { DEFAULT_SERVICES, GROUP_LABELS, INDUSTRIES, getIndustry } from "@/lib/data";
+import { OG_BASE, OG_IMAGE, industryGraph, industryKeywords, titleCase } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -18,11 +20,15 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const i = getIndustry((await params).slug);
   if (!i) return {};
+  const title = `${titleCase(i.name)} Exporter in India`;
+  const url = `/industries/${i.slug}/`;
   return {
-    title: i.title,
+    title,
     description: i.lede,
-    alternates: { canonical: `/industries/${i.slug}/` },
-    openGraph: { title: `${i.title} | SitaraHub Exports`, description: i.lede, url: `/industries/${i.slug}/` },
+    keywords: industryKeywords(i),
+    alternates: { canonical: url },
+    openGraph: { ...OG_BASE, title: `${title} | SitaraHub Exports`, description: i.lede, url },
+    twitter: { card: "summary_large_image", title: `${title} | SitaraHub Exports`, description: i.lede, images: [OG_IMAGE.url] },
   };
 }
 
@@ -39,6 +45,7 @@ export default async function IndustryPage({ params }: Props) {
   return (
     <>
       <Header />
+      <JsonLd data={industryGraph(i)} />
       <main id="main">
         <section className="ind-hero">
           <div className="container">

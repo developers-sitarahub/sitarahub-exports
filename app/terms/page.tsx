@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
+import { OG_BASE } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Terms of use",
   description: "Terms of use for SitaraHub Exports.",
   alternates: { canonical: "/terms/" },
+  openGraph: { ...OG_BASE, url: "/terms/" },
 };
 
 export default function Terms() {

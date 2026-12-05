@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
+import { OG_BASE } from "@/lib/seo";
 import { SITE } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Privacy notice",
   description: "Privacy notice for SitaraHub Exports.",
   alternates: { canonical: "/privacy/" },
+  openGraph: { ...OG_BASE, url: "/privacy/" },
 };
 
 export default function Privacy() {

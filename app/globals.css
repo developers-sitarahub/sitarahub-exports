@@ -313,6 +313,22 @@ html.no-js .fill-veil { display: none; }
 .why-item > svg { width: 18px; height: 18px; color: var(--text-2); margin-top: 2px; }
 .why-item p { margin-top: 4px; color: var(--text-2); font-size: 16px; }
 
+/* ---------- FAQ ---------- */
+.faq { background: var(--surface); border-block: 1px solid var(--line); }
+.faq-grid { display: grid; gap: 32px; }
+.faq-grid .section-head { margin-bottom: 0; }
+@media (min-width: 960px) { .faq-grid { grid-template-columns: .9fr 1.1fr; gap: 80px; align-items: start; } .faq-grid .section-head { position: sticky; top: calc(var(--header-h) + 32px); margin-bottom: 0; } }
+.faq-item { border-top: 1px solid var(--line); }
+.faq-item:last-child { border-bottom: 1px solid var(--line); }
+.faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding-block: 16px; cursor: pointer; list-style: none; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary h3 { font-size: clamp(17px, 0.5vw + 15px, 21px); }
+.faq-item summary svg { width: 18px; height: 18px; flex: none; color: var(--text-2); transition: transform 240ms var(--ease); }
+.faq-item[open] summary svg { transform: rotate(45deg); }
+.faq-item summary:hover h3 { color: var(--accent-ink); }
+.faq-item p { padding-bottom: 24px; max-width: 62ch; color: var(--text-2); font-size: 16px; }
+@media (max-height: 520px) and (orientation: landscape) { .faq-grid .section-head { position: static; } }
+
 /* ---------- RFQ ---------- */
 .rfq-section { background: var(--raised); }
 /* Contact: one quiet card. Person, two contact rows, one action */

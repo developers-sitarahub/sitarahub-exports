@@ -37,6 +37,20 @@ delivery_date, port, incoterm, attachments (up to 5 files, 10 MB each), privacy_
 referrer, utm (first and latest campaign touch). Reply with `{ "rfq_id": "..." }`, or `{ "errors": { field: message } }` on a 4xx.
 `company_website` is a honeypot: drop submissions where it is filled.
 
+## SEO
+
+Titles, descriptions, keywords, share cards and structured data (schema.org JSON-LD) live in `lib/seo.ts` and are built
+from `lib/data.ts`. The build also writes `robots.txt`, `sitemap.xml` and `manifest.webmanifest` into `./out`.
+
+To verify the site in Google Search Console and Bing Webmaster Tools (HTML tag method), add the codes to `.env.local` and rebuild:
+
+```
+NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=xxxxxxxx
+NEXT_PUBLIC_BING_SITE_VERIFICATION=xxxxxxxx
+```
+
+Then submit `https://sitarahubexports.com/sitemap.xml` in both consoles.
+
 ## Where things live
 
 | Path | What |
