@@ -2,7 +2,6 @@ import Link from "next/link";
 import { FOOTER_HORIZON, FOOTER_STARS } from "@/lib/art";
 import { SITE } from "@/lib/data";
 import { Brand } from "./Header";
-import MobileCta from "./MobileCta";
 
 export default function Footer({ rfq = true }: { rfq?: boolean }) {
   const rfqHref = rfq ? "#rfq" : "/#rfq";
@@ -39,7 +38,6 @@ export default function Footer({ rfq = true }: { rfq?: boolean }) {
           </ul>
         </div>
       </footer>
-      <MobileCta href={rfqHref} />
     </>
   );
 }

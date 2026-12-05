@@ -680,9 +680,6 @@ html.no-js .fill-veil { display: none; }
 .mobile-cta { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 8px; border: 0; border-radius: 999px;
   transform: translateY(calc(100% + 24px + env(safe-area-inset-bottom))); }
 .mobile-cta.is-visible { transform: none; }
-/* Keep the last lines of the footer clear of the floating bar */
-@media (max-width: 959px) { .site-footer { padding-bottom: calc(80px + env(safe-area-inset-bottom)); } }
-
 /* Buttons: capsules. Primary is dark tinted glass; the rest are clear glass */
 .btn { position: relative; border-radius: 999px; transition: background-color var(--fast) var(--ease), box-shadow 240ms var(--ease), color var(--fast) var(--ease), transform 280ms var(--lg-spring); }
 .btn:active { transform: scale(1.04); transition-duration: 120ms; }
