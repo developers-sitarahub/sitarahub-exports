@@ -10,11 +10,12 @@ export default function MobileCta({ href = "#rfq" }: { href?: string }) {
 
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
-    let heroGone = !document.querySelector(".hero");
+    // Home and industry pages both open with their own Contact button; the bar waits until it has scrolled away
+    const hero = document.querySelector(".hero, .ind-hero");
+    let heroGone = !hero;
     let rfqVisible = false;
     const upd = () => setVisible(heroGone && !rfqVisible);
     const obs: IntersectionObserver[] = [];
-    const hero = document.querySelector(".hero");
     const rfq = document.getElementById("rfq");
     if (hero) {
       const o = new IntersectionObserver((en) => { heroGone = !en[0].isIntersecting; upd(); });

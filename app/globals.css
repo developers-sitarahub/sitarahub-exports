@@ -471,9 +471,12 @@ html.no-js .fill-veil { display: none; }
 .footer-contact { display: grid; gap: 12px; }
 .footer-contact p { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; color: var(--on-dark-2); }
 .footer-contact p > * { white-space: nowrap; }
+.footer-contact p { align-items: center; }
+/* Phones: name, email and phone stack in one tidy column */
+@media (max-width: 599px) { .footer-contact p { flex-direction: column; align-items: flex-start; gap: 0; } .footer-contact p > span { padding-block: 4px; } }
 .footer-links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 .footer-links a { display: inline-flex; align-items: center; min-height: 32px; font-size: 15px; }
-.footer-legal { position: relative; padding-block: 24px; display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; font-size: 14px; color: #8a8d95; }
+.footer-legal { position: relative; padding-block: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; justify-content: space-between; font-size: 14px; color: #8a8d95; }
 .footer-legal ul { display: flex; gap: 24px; }
 .footer-legal::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); border-top: 1px solid rgba(255, 255, 255, .08); }
 
@@ -527,14 +530,20 @@ html.no-js .fill-veil { display: none; }
 /* ---------- Small screens ---------- */
 @media (max-width: 760px) {
   :root { --frame-pad: 8px; }
-  .hero-frame { min-height: 0; padding-top: calc(var(--header-h) + 24px); padding-bottom: 0; }
-  .hero-art { position: relative; inset: auto; order: 2; height: 220px; margin-top: 24px; z-index: 0; }
-  .hero-art::after { background: linear-gradient(180deg, #fff 0%, rgba(255, 255, 255, 0) 16%); }
-  .hero-photo { object-position: 58% 100%; }
-  .hero-inner { display: contents; }
-  .hero-copy { padding-inline: var(--gutter); }
+  /* Phones: the harbour photo fills the whole first screen. Headline sits on the pale sky at the
+     top, the ship holds the middle, and Contact us rests at the bottom within thumb reach. */
+  .hero-frame { min-height: 100svh; padding-top: calc(var(--header-h) + 28px); padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+  .hero-art { position: absolute; inset: 0; z-index: -1; }
+  .hero-art::after { background:
+    linear-gradient(180deg, rgba(255, 255, 255, .94) 0%, rgba(255, 255, 255, .82) 34%, rgba(255, 255, 255, 0) 54%),
+    linear-gradient(0deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 22%); }
+  .hero-photo { object-position: 66% 50%; }
+  .hero-inner, .hero-copy { display: flex; flex-direction: column; flex: 1; }
+  .hero-actions { margin-top: auto; padding-top: 32px; }
   .hero-actions .btn { width: 100%; }
 }
+/* Short phones: start the photo lower so the ship clears the headline and subtitle */
+@media (max-width: 760px) and (max-height: 720px) { .hero-art { top: 96px; } }
 
 /* Very narrow phones (Galaxy Fold, 280–359px): scale display type so long words never overflow */
 @media (max-width: 359px) {
@@ -574,6 +583,14 @@ html.no-js .fill-veil { display: none; }
 /* Focus ring stays visible on dark surfaces */
 .site-footer :focus-visible, .video-band :focus-visible, .video-dialog :focus-visible { outline-color: #fff; }
 @media (max-width: 400px) { .contact-row a { font-size: 14px; } }
+/* Phones 360px and up: keep the email address on one line instead of splitting at the @ */
+@media (min-width: 360px) and (max-width: 600px) {
+  .contact-card { padding: 20px; }
+  .contact-row { grid-template-columns: 18px 1fr; gap: 12px; }
+  .contact-row dd { gap: 4px; }
+  .contact-row a { white-space: nowrap; font-size: 14.5px; }
+  .contact-copy { margin-right: -8px; }
+}
 
 /* ---------- Scroll motion ----------
    Content rises a few pixels and fades in as it enters the viewport; the process route draws
